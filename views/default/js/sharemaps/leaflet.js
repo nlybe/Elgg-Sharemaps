@@ -1,4 +1,6 @@
-define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant'], function ($, elgg, sm_settings) {
+define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers'], function ($, elgg, sm_settings) {
+
+    var markers = require('sharemaps/markers');
 
     // require('sm_leaflet_js');
     // require('sm_leaflet_gpx');
@@ -23,6 +25,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
         // map.addLayer(editableLayers);
         
         var map = L.map('mapid').fitWorld();
+        markers.createPanes(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
@@ -90,13 +93,9 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
         if (map_type == 'gpx') {
             new L.GPX(map_url, {
                 async: true,
-                marker_options: {
-                  startIconUrl: '/mod/sharemaps/graphics/pin-icon-start.png',
-                  endIconUrl: '/mod/sharemaps/graphics/pin-icon-end.png',
-                  wptIconUrls: '/mod/sharemaps/graphics/pin-icon-wpt.png',
-                  shadowUrl: '/mod/sharemaps/graphics/pin-shadow.png'
-                }
+                marker_options: markers.gpxOptions()
             }).on('addpoint', function(e) {
+                markers.toRoutePane(e.point, e.point_type);
                 if (e.point_type === 'waypoint') {
                     e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
                 }
@@ -108,6 +107,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
             fobject = new L.KML(map_url, {
                 async: true
             }).on('loaded', function (e) {
+                markers.styleKml(e.target);
                 map.fitBounds(e.target.getBounds());
             })
             .addTo(map);
@@ -115,6 +115,10 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
 
         var map_objects = $("#mobjects").data("mobjects");   // get the map objects
         L.geoJSON(map_objects, {
+            pane: markers.shapesPane,
+            pointToLayer: function (feature, latlng) {
+                return L.marker(latlng, {icon: markers.iconFor(feature.properties)});
+            },
             onEachFeature: function (feature, layer) {
                 var label = feature.properties && feature.properties.popupContent;
                 if (typeof label === 'string' && label.trim()) {

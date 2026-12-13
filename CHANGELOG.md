@@ -1,5 +1,16 @@
 # Change Log
 
+## 5.16
+
+- Added colored markers with Font Awesome icons, based on Leaflet.awesome-markers
+- The icon and color of a drawn marker can be selected in its popup
+- The icon and color names are available in English and Greek
+- GPX start, end and waypoints and KML points are shown with the new markers. Custom icons of KML files are not used anymore
+- Markers saved with previous versions are shown as blue pins
+- Drawn markers and shapes are always shown above the markers and lines of the GPX/KML file
+- The start and end markers of a GPX route are always shown above its waypoints
+- Fixed broken waypoint image for some waypoint symbol names of GPX files
+
 ## 5.15
 
 - Security: map files can only be downloaded by users who are allowed to view the map
