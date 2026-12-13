@@ -11,7 +11,7 @@ require_once(dirname(__FILE__) . "/lib/events.php");
 return [
     'plugin' => [
         'name' => 'ShareMaps',
-		'version' => '5.14',
+		'version' => '5.15',
 		'dependencies' => [],
 	],
 	'bootstrap' => Bootstrap::class,

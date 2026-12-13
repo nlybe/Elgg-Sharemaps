@@ -1,5 +1,14 @@
 # Change Log
 
+## 5.15
+
+- Security: map files can only be downloaded by users who are allowed to view the map
+- Security: fixed script injection through uploaded KML/GPX files and map shape labels. Text in KML/GPX popups is now shown as plain text
+- Fixed map shape labels being erased on save
+- Added popups with the shape labels on the map view page
+- Fixed "L is not defined" script error when Google Maps is disabled
+- Replaced error functions which are not available in Elgg 5
+
 ## 5.14
 
 - Upgraded for Elgg 5.1.x compatibility
