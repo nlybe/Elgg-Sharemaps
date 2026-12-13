@@ -1,4 +1,4 @@
-define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_messages', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_draw', 'sm_dropzone', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers'], function ($, elgg, sm_settings, security, system_messages) {
+define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_messages', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_draw', 'sm_dropzone', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers', 'sharemaps/gpx_stats'], function ($, elgg, sm_settings, security, system_messages) {
 
     var markers = require('sharemaps/markers');
 
@@ -173,7 +173,8 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
         // });
             
         // load the file maps
-        file_obj = loadFileMap(map, 'undefined');
+        // statistics of maps uploaded before this feature are saved here
+        file_obj = loadFileMap(map, 'undefined', !$('#mtype').data('hasStats'));
         
         // add existing map object to map throught the editable FeatureGroup drawnItems
         var map_objects = $('#map_objects').val();
@@ -241,7 +242,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                         if (file_obj !== undefined) {
                             file_obj.remove();
                         }
-                        file_obj = loadFileMap(map, json['map_type']);
+                        file_obj = loadFileMap(map, json['map_type'], true);
                         system_messages.success(json['status_msg']);
                     }
                 },
@@ -279,10 +280,13 @@ function isJson(str) {
  * Load the file maps, if exists
  * 
  * @param {*} map  
+ * @param {*} map_type 
+ * @param {boolean} save_stats whether to store the statistics of a GPX file
  */
-function loadFileMap(map, map_type)  {
+function loadFileMap(map, map_type, save_stats)  {
     var markers = require('sharemaps/markers');
-    var map_url = $("#murl").data("murl");  // get the map URL
+    // a new file has the same URL as the previous one, so avoid a cached response
+    var map_url = $("#murl").data("murl") + '&r=' + Date.now();
     var fobject;
     
     // if the map_type is not given, get it from mtype element
@@ -301,6 +305,9 @@ function loadFileMap(map, map_type)  {
             }
         }).on('loaded', function(e) {
             map.fitBounds(e.target.getBounds());
+            if (save_stats) {
+                require('sharemaps/gpx_stats').save($('#guid').val(), e.target, e.element);
+            }
         }).addTo(map);
 
         return fobject;

@@ -11,7 +11,7 @@ require_once(dirname(__FILE__) . "/lib/events.php");
 return [
     'plugin' => [
         'name' => 'ShareMaps',
-		'version' => '5.16',
+		'version' => '5.17',
 		'dependencies' => [],
 	],
 	'bootstrap' => Bootstrap::class,
@@ -38,6 +38,7 @@ return [
     'actions' => [
 		'sharemaps/save' => [],
 		'sharemaps/upload' => [],
+		'sharemaps/stats' => [],
     ],
 	'routes' => [
         'default:object:sharemaps' => [
@@ -87,6 +88,11 @@ return [
 		'register' => [
 			'menu:owner_block' => [
 				'sharemaps_owner_block_menu' => []
+			],
+		],
+		'view_vars' => [
+			'object/elements/imprint' => [
+				'sharemaps_imprint_distance' => [],
 			],
 		],
 	],

@@ -21,3 +21,5 @@ echo elgg_format_element('div', ['id' => 'mapid', 'style' => "height: {$map_heig
 echo elgg_format_element('div', ['id' => 'murl', 'data-murl' => $map_url, 'style' => 'display:none;'], "");
 echo elgg_format_element('div', ['id' => 'mtype', 'data-mtype' => $entity->getMapType(), 'style' => 'display:none;'], "");
 echo elgg_format_element('div', ['id' => 'mobjects', 'data-mobjects' => $entity->map_objects, 'style' => 'display:none;'], "");
+
+echo elgg_view('sharemaps/gpx_stats', ['entity' => $entity]);

@@ -37,7 +37,7 @@ if ($entity instanceof ElggMap) {
     $map_objects = $entity->map_objects;
 
     echo elgg_format_element('div', ['id' => 'murl', 'data-murl' => $map_url, 'style' => 'display:none;'], "");
-    echo elgg_format_element('div', ['id' => 'mtype', 'data-mtype' => $entity->getMapType(), 'style' => 'display:none;'], "");
+    echo elgg_format_element('div', ['id' => 'mtype', 'data-mtype' => $entity->getMapType(), 'data-has-stats' => $entity->getGpxStats() ? '1' : '0', 'style' => 'display:none;'], "");
 }
 
 echo elgg_view_field([

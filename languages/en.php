@@ -73,6 +73,20 @@ return [
     'sharemaps:settings:leafletjs_toolbox_enabled' => 'Enable LeafletJS toolbox? (beta)', 
     'sharemaps:settings:leafletjs_toolbox_enabled:help' => 'Enable this if want to eneble the LeafletJS toolbox when edit a map. When changing this, you should invalidate the cache in order to  take effect. This is a beta feature.',
 
+    // gpx statistics
+    'sharemaps:gpx:distance' => 'Distance',
+    'sharemaps:gpx:total_time' => 'Total time',
+    'sharemaps:gpx:moving_time' => 'Moving time',
+    'sharemaps:gpx:moving_speed' => 'Average moving speed',
+    'sharemaps:gpx:max_speed' => 'Max speed',
+    'sharemaps:gpx:elevation_gain' => 'Elevation gain',
+    'sharemaps:gpx:elevation_loss' => 'Elevation loss',
+    'sharemaps:gpx:elevation_min' => 'Min elevation',
+    'sharemaps:gpx:elevation_max' => 'Max elevation',
+    'sharemaps:gpx:heart_rate' => 'Average heart rate',
+    'sharemaps:gpx:cadence' => 'Average cadence',
+    'sharemaps:gpx:temperature' => 'Average temperature',
+
     // map markers
     'sharemaps:marker:label' => 'Label',
     'sharemaps:marker:icon' => 'Icon',

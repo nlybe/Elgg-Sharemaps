@@ -73,6 +73,20 @@ return [
     'sharemaps:settings:leafletjs_toolbox_enabled' => 'Enable LeafletJS toolbox? (beta)', 
     'sharemaps:settings:leafletjs_toolbox_enabled:help' => 'Enable this if want to eneble the LeafletJS toolbox when edit a map. When changing this, you should invalidate the cache in order to  take effect. This is a beta feature.',
 
+    // gpx statistics
+    'sharemaps:gpx:distance' => 'Απόσταση',
+    'sharemaps:gpx:total_time' => 'Συνολικός χρόνος',
+    'sharemaps:gpx:moving_time' => 'Χρόνος κίνησης',
+    'sharemaps:gpx:moving_speed' => 'Μέση ταχύτητα κίνησης',
+    'sharemaps:gpx:max_speed' => 'Μέγιστη ταχύτητα',
+    'sharemaps:gpx:elevation_gain' => 'Συνολική ανάβαση',
+    'sharemaps:gpx:elevation_loss' => 'Συνολική κατάβαση',
+    'sharemaps:gpx:elevation_min' => 'Ελάχιστο υψόμετρο',
+    'sharemaps:gpx:elevation_max' => 'Μέγιστο υψόμετρο',
+    'sharemaps:gpx:heart_rate' => 'Μέσοι καρδιακοί παλμοί',
+    'sharemaps:gpx:cadence' => 'Μέσος ρυθμός πεταλιάς',
+    'sharemaps:gpx:temperature' => 'Μέση θερμοκρασία',
+
     // map markers
     'sharemaps:marker:label' => 'Ετικέτα',
     'sharemaps:marker:icon' => 'Εικονίδιο',
