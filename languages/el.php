@@ -76,12 +76,29 @@ return [
     'sharemaps:settings:owner_map_enabled' => 'Ενεργοποίηση σελίδας με όλους τους χάρτες ενός χρήστη;',
     'sharemaps:settings:owner_map_enabled:help' => 'Εμφάνιση όλων των χαρτών ενός χρήστη σε έναν χάρτη, με λίστα επιλογής. Προστίθεται σχετικό κουμπί στη λίστα των χαρτών του χρήστη.',
 
+    'sharemaps:settings:map_collections_enabled' => 'Ενεργοποίηση συλλογών χαρτών;',
+    'sharemaps:settings:map_collections_enabled:help' => 'Οι χρήστες μπορούν να ομαδοποιούν χάρτες τους σε μια συλλογή, η οποία τους εμφανίζει μαζί σε έναν χάρτη. Με την απενεργοποίηση οι υπάρχουσες συλλογές αποκρύπτονται, χωρίς να διαγράφονται.',
+
+    // map collections
+    'collection:object:sharemaps-group' => 'Συλλογές χαρτών',
+    'collection:object:sharemaps-group:all' => 'Όλες οι συλλογές χαρτών',
+    'collection:object:sharemaps-group:owner' => 'Συλλογές χαρτών του χρήστη %s',
+    'item:object:sharemaps-group' => 'Συλλογές χαρτών',
+    'add:object:sharemaps-group' => 'Δημιουργία συλλογής',
+    'edit:object:sharemaps-group' => 'Επεξεργασία συλλογής',
+    'sharemaps:group:maps' => 'Χάρτες',
+    'sharemaps:group:maps:help' => 'Επιλέξτε τους χάρτες που θα εμφανίζονται μαζί σε αυτή τη συλλογή. Οι επισκέπτες βλέπουν μόνο τους χάρτες που έχουν δικαίωμα να δουν.',
+    'sharemaps:group:none' => 'Δεν υπάρχουν συλλογές χαρτών',
+    'sharemaps:group:save:success' => 'Η συλλογή αποθηκεύτηκε',
+    'sharemaps:group:save:failed' => 'Δεν ήταν δυνατή η αποθήκευση της συλλογής',
+    'sharemaps:group:save:missing_title' => 'Λείπει ο τίτλος. Η συλλογή δεν μπορεί να αποθηκευτεί.',
+
     // all maps of a user on one map
     'collection:object:sharemaps:owner_map' => 'Όλοι οι χάρτες του χρήστη %s',
     'sharemaps:owner_map' => 'Όλοι σε έναν χάρτη',
-    'sharemaps:owner_map:all' => 'Επιλογή όλων',
-    'sharemaps:owner_map:none' => 'Αποεπιλογή όλων',
-    'sharemaps:owner_map:failed' => 'Δεν ήταν δυνατή η εμφάνιση των χαρτών:',
+    'sharemaps:multi_map:all' => 'Επιλογή όλων',
+    'sharemaps:multi_map:none' => 'Αποεπιλογή όλων',
+    'sharemaps:multi_map:failed' => 'Δεν ήταν δυνατή η εμφάνιση των χαρτών:',
 
     // gpx statistics
     'sharemaps:gpx:distance' => 'Απόσταση',

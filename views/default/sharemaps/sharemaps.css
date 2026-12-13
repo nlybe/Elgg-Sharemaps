@@ -38,12 +38,12 @@
     min-width: 11rem;
 }
 
-#sharemaps-owner-map {
+#sharemaps-multi-map {
     border: 3px solid #eee;
     z-index: 10;
 }
 
-#sharemaps-owner-map .leaflet-control-layers-overlays {
+#sharemaps-multi-map .leaflet-control-layers-overlays {
     max-width: 16rem;
     overflow-y: auto;
 }
@@ -60,4 +60,13 @@
     height: .75rem;
     margin: 0 .3rem;
     border-radius: 2px;
+}
+
+.sharemaps-map-select .elgg-input-single-checkbox {
+    display: block;
+}
+
+.sharemaps-map-select {
+    max-height: 20rem;
+    overflow-y: auto;
 }

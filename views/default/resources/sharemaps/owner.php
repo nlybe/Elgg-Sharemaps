@@ -29,6 +29,16 @@ if (SharemapsOptions::isOwnerMapEnabled()) {
 	]);
 }
 
+if (SharemapsOptions::isMapCollectionsEnabled()) {
+	elgg_register_menu_item('title', [
+		'name' => 'collections',
+		'text' => elgg_echo('collection:object:sharemaps-group'),
+		'href' => elgg_generate_url('collection:object:sharemaps-group:owner', ['username' => $user->username]),
+		'icon' => 'layer-group',
+		'link_class' => 'elgg-button elgg-button-action',
+	]);
+}
+
 $vars['entity'] = $user;
 $title = elgg_echo('collection:object:sharemaps');
 echo elgg_view_page($title, [

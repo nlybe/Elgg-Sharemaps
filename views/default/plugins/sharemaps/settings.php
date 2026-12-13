@@ -115,3 +115,15 @@ echo elgg_view_field([
     '#label' => elgg_echo('sharemaps:settings:owner_map_enabled'),
     '#help' => elgg_echo('sharemaps:settings:owner_map_enabled:help'),
 ]);
+
+// Enable map collections
+echo elgg_view_field([
+    '#type' => 'checkbox',
+    'name' => 'params[map_collections_enabled]',
+    'default' => 'no',
+    'switch' => true,
+    'value' => 'yes',
+    'checked' => ($plugin->map_collections_enabled === 'yes'),
+    '#label' => elgg_echo('sharemaps:settings:map_collections_enabled'),
+    '#help' => elgg_echo('sharemaps:settings:map_collections_enabled:help'),
+]);

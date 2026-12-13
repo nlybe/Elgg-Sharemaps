@@ -18,6 +18,10 @@ class Bootstrap extends DefaultPluginBootstrap {
 	 */
 	public function init() {
 		$this->initViews();
+
+		if (!SharemapsOptions::isMapCollectionsEnabled()) {
+			elgg_entity_disable_capability('object', \ElggMapGroup::SUBTYPE, 'searchable');
+		}
 	}
 
 	/**

@@ -139,6 +139,15 @@ class SharemapsOptions {
     }
 
     /**
+     * Check if map collections are enabled
+     * 
+     * @return boolean
+     */
+    Public Static function isMapCollectionsEnabled() {
+        return elgg_get_plugin_setting('map_collections_enabled', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
      * Prepare the upload/edit form variables
      *
      * @param SharemapsPluginMap $sharemaps

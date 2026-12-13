@@ -1,5 +1,5 @@
 /**
- * All maps of a user on a single map, with a checkbox list to show or hide each one
+ * Many maps on a single map, with a checkbox list to show or hide each one
  */
 define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen'], function ($, i18n) {
 
@@ -91,7 +91,7 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_km
     }
 
     function init() {
-        var $element = $('#sharemaps-owner-map');
+        var $element = $('#sharemaps-multi-map');
         var maps = $element.data('maps') || [];
 
         var map = L.map($element[0]).fitWorld();
@@ -123,7 +123,7 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_km
 
         // show or hide all the maps at once
         var $toggle = $('<div>', {'class': 'sharemaps-routes-toggle'});
-        [['sharemaps:owner_map:all', true], ['sharemaps:owner_map:none', false]].forEach(function (button) {
+        [['sharemaps:multi_map:all', true], ['sharemaps:multi_map:none', false]].forEach(function (button) {
             $('<button>', {type: 'button', text: i18n.echo(button[0])})
                 .on('click', function () {
                     groups.forEach(function (group) {
@@ -169,8 +169,8 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_km
             if (--pending === 0) {
                 fit();
                 if (failed.length) {
-                    $('#sharemaps-owner-map-errors')
-                        .text(i18n.echo('sharemaps:owner_map:failed') + ' ' + failed.join(', '))
+                    $('#sharemaps-multi-map-errors')
+                        .text(i18n.echo('sharemaps:multi_map:failed') + ' ' + failed.join(', '))
                         .removeClass('hidden');
                 }
             }

@@ -4,6 +4,7 @@
 
 - The label, icon and color of GPX waypoints and KML points can be changed in their popup, when editing a map. The uploaded file is not modified
 - New page with all maps of a user on one map, with a checkbox list to show or hide each one. It is linked from the list of the user's maps. It is disabled by default and can be enabled in the plugin settings
+- New map collections (object subtype `sharemaps-group`): a user selects some of their maps, which are shown together on one map, with title, description, tags and access level. They are disabled by default and can be enabled in the plugin settings
 
 
 ## 5.17

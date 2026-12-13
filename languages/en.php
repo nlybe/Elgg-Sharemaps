@@ -76,12 +76,29 @@ return [
     'sharemaps:settings:owner_map_enabled' => 'Enable the page with all maps of a user?',
     'sharemaps:settings:owner_map_enabled:help' => 'Show all maps of a user on one map, with a checkbox list. A button for it is added to the list of the user\'s maps.',
 
+    'sharemaps:settings:map_collections_enabled' => 'Enable map collections?',
+    'sharemaps:settings:map_collections_enabled:help' => 'Users can group some of their maps into a collection, which shows them together on one map. Disabling it hides the existing collections, without deleting them.',
+
+    // map collections
+    'collection:object:sharemaps-group' => 'Map collections',
+    'collection:object:sharemaps-group:all' => 'All map collections',
+    'collection:object:sharemaps-group:owner' => '%s\'s map collections',
+    'item:object:sharemaps-group' => 'Map collections',
+    'add:object:sharemaps-group' => 'Create collection',
+    'edit:object:sharemaps-group' => 'Edit collection',
+    'sharemaps:group:maps' => 'Maps',
+    'sharemaps:group:maps:help' => 'Select the maps which are shown together in this collection. Visitors see only the maps they are allowed to view.',
+    'sharemaps:group:none' => 'No map collections',
+    'sharemaps:group:save:success' => 'The collection was saved',
+    'sharemaps:group:save:failed' => 'The collection could not be saved',
+    'sharemaps:group:save:missing_title' => 'Title is missing. The collection cannot be saved.',
+
     // all maps of a user on one map
     'collection:object:sharemaps:owner_map' => '%s\'s maps on one map',
     'sharemaps:owner_map' => 'Show all on one map',
-    'sharemaps:owner_map:all' => 'Select all',
-    'sharemaps:owner_map:none' => 'Select none',
-    'sharemaps:owner_map:failed' => 'These maps could not be displayed:',
+    'sharemaps:multi_map:all' => 'Select all',
+    'sharemaps:multi_map:none' => 'Select none',
+    'sharemaps:multi_map:failed' => 'These maps could not be displayed:',
 
     // gpx statistics
     'sharemaps:gpx:distance' => 'Distance',

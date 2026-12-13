@@ -26,6 +26,16 @@ return [
 				'likable' => true,
 			],
         ],
+		[
+			'type' => 'object',
+			'subtype' => 'sharemaps-group',
+			'class' => '\ElggMapGroup',
+			'capabilities' => [
+				'commentable' => false,
+				'searchable' => true,
+				'likable' => true,
+			],
+		],
     ],
 	'settings' => [
 		'google_maps_api' => 'no',
@@ -35,11 +45,13 @@ return [
 		'map_location' => 'before',
 		'leafletjs_toolbox_enable' => 'no',
 		'owner_map_enabled' => 'no',
+		'map_collections_enabled' => 'no',
     ],
     'actions' => [
 		'sharemaps/save' => [],
 		'sharemaps/upload' => [],
 		'sharemaps/stats' => [],
+		'sharemaps-group/save' => [],
     ],
 	'routes' => [
         'default:object:sharemaps' => [
@@ -83,6 +95,32 @@ return [
 		'view:object:sharemaps' => [
 			'path' => '/maps/view/{guid}/{title?}',
 			'resource' => 'sharemaps/view',
+		],
+		'collection:object:sharemaps-group:all' => [
+			'path' => '/maps/collections/all',
+			'resource' => 'sharemaps-group/all',
+		],
+		'collection:object:sharemaps-group:owner' => [
+			'path' => '/maps/collections/owner/{username}',
+			'resource' => 'sharemaps-group/owner',
+		],
+		'add:object:sharemaps-group' => [
+			'path' => '/maps/collections/add/{guid?}',
+			'resource' => 'sharemaps-group/add',
+			'middleware' => [
+				\Elgg\Router\Middleware\Gatekeeper::class,
+			],
+		],
+		'edit:object:sharemaps-group' => [
+			'path' => '/maps/collections/edit/{guid}',
+			'resource' => 'sharemaps-group/edit',
+			'middleware' => [
+				\Elgg\Router\Middleware\Gatekeeper::class,
+			],
+		],
+		'view:object:sharemaps-group' => [
+			'path' => '/maps/collections/view/{guid}/{title?}',
+			'resource' => 'sharemaps-group/view',
 		],
 		'view:object:sharemaps:filepath' => [
 			'path' => '/maps/filepath/{guid}',

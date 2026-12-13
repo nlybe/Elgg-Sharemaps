@@ -28,7 +28,16 @@ $title = elgg_echo('collection:object:sharemaps:owner_map', [$user->getDisplayNa
 
 echo elgg_view_page($title, [
 	'title' => $title,
-	'content' => elgg_view('sharemaps/owner_map', ['entity' => $user]),
+	'content' => elgg_view('sharemaps/multi_map', [
+		// only maps which the current user is allowed to view are returned
+		'entities' => elgg_get_entities([
+			'type' => 'object',
+			'subtype' => ElggMap::SUBTYPE,
+			'owner_guid' => $user->guid,
+			'limit' => false,
+			'batch' => true,
+		]),
+	]),
 	'filter' => false,
 	'sidebar' => false,
 ]);
