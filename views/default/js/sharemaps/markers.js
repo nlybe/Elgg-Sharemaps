@@ -1,7 +1,7 @@
 /**
  * Map markers based on Leaflet.awesome-markers, shared by the map editor and the map view
  */
-define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers'], function ($, i18n) {
+define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers', 'sm_leaflet_kml'], function ($, i18n) {
 
     // Font Awesome icons and marker colors a user can choose from. Saved values are
     // checked against these lists, because the library builds HTML out of them
@@ -18,6 +18,13 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers'], f
 
     var DEFAULT_ICON = 'map-marker-alt';
     var DEFAULT_COLOR = 'blue';
+
+    // Stacking order: route lines (overlayPane, 400), route markers, drawn shapes,
+    // drawn markers (markerPane, 600)
+    var ROUTE_PANE = 'sharemaps-route';
+    var SHAPES_PANE = 'sharemaps-shapes';
+
+    L.KMLMarker.mergeOptions({pane: ROUTE_PANE, shadowPane: ROUTE_PANE});
 
     function allowed(value, list, fallback) {
         return list.indexOf(value) > -1 ? value : fallback;
@@ -41,6 +48,31 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers'], f
     }
 
     return {
+        /**
+         * Name of the pane of the drawn shapes
+         */
+        shapesPane: SHAPES_PANE,
+
+        /**
+         * Create the panes which keep drawn markers and shapes above the route markers
+         */
+        createPanes: function (map) {
+            map.createPane(ROUTE_PANE).style.zIndex = 450;
+            map.createPane(SHAPES_PANE).style.zIndex = 490;
+        },
+
+        /**
+         * Move a marker of the route file to the lower pane, before it is added to the map.
+         * The start and the end of the route stay above its waypoints
+         */
+        toRoutePane: function (marker, pointType) {
+            marker.options.pane = marker.options.shadowPane = ROUTE_PANE;
+            if (pointType === 'start' || pointType === 'end') {
+                // Leaflet stacks markers by their vertical position, so use a larger offset
+                marker.options.zIndexOffset = 1000000;
+            }
+        },
+
         /**
          * Icon of a drawn marker, according to the properties of its GeoJSON feature
          */

@@ -25,6 +25,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
         // map.addLayer(editableLayers);
         
         var map = L.map('mapid').fitWorld();
+        markers.createPanes(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
@@ -94,6 +95,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
                 async: true,
                 marker_options: markers.gpxOptions()
             }).on('addpoint', function(e) {
+                markers.toRoutePane(e.point, e.point_type);
                 if (e.point_type === 'waypoint') {
                     e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
                 }
@@ -113,6 +115,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
 
         var map_objects = $("#mobjects").data("mobjects");   // get the map objects
         L.geoJSON(map_objects, {
+            pane: markers.shapesPane,
             pointToLayer: function (feature, latlng) {
                 return L.marker(latlng, {icon: markers.iconFor(feature.properties)});
             },

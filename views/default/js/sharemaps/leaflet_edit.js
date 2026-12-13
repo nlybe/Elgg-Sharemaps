@@ -33,6 +33,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
         // var map = L.map('mapid').setView([map_default_lat, map_default_lng], map_default_zoom);
         // var map = L.map('mapid').setView([51.505, -0.09], 13);        
         var map = L.map('mapid').fitWorld();
+        markers.createPanes(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
@@ -103,15 +104,20 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
         }
 
         if (leafletjs_toolbox_enabled) {
+            // keep the default style of each shape and only change its pane
+            var shapeOptions = function (tool) {
+                return {shapeOptions: L.extend({}, tool.prototype.options.shapeOptions, {pane: markers.shapesPane})};
+            };
+
             var drawControl = new L.Control.Draw({
                 position: 'topleft',            
                 draw: {
-                    polygon: true,
+                    polygon: shapeOptions(L.Draw.Polygon),
                     // disable toolbar item by setting it to false
-                    polyline: true,
+                    polyline: shapeOptions(L.Draw.Polyline),
                     circle: false,  // in order to enable, first check https://stackoverflow.com/questions/18014907/leaflet-draw-retrieve-layer-type-on-drawedited-event
                     circlemarker: false, 
-                    rectangle: true,
+                    rectangle: shapeOptions(L.Draw.Rectangle),
                     marker: {
                         icon: markers.iconFor()
                     }
@@ -173,7 +179,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
         var map_objects = $('#map_objects').val();
         var map_objects_json = isJson(map_objects);
         if (map_objects_json) {
-            var geojsonLayer = L.geoJson(map_objects_json);
+            var geojsonLayer = L.geoJson(map_objects_json, {pane: markers.shapesPane});
             geojsonLayer.eachLayer(function(l){   
                 bindForm(l, l.toGeoJSON().properties);
                 drawnItems.addLayer(l);
@@ -289,6 +295,7 @@ function loadFileMap(map, map_type)  {
             async: true,
             marker_options: markers.gpxOptions()
         }).on('addpoint', function(e) {
+            markers.toRoutePane(e.point, e.point_type);
             if (e.point_type === 'waypoint') {
                 e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
             }
