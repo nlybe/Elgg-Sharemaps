@@ -130,6 +130,15 @@ class SharemapsOptions {
     } 
 
     /**
+     * Check if the page with all maps of a user on one map is enabled
+     * 
+     * @return boolean
+     */
+    Public Static function isOwnerMapEnabled() {
+        return elgg_get_plugin_setting('owner_map_enabled', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
      * Prepare the upload/edit form variables
      *
      * @param SharemapsPluginMap $sharemaps

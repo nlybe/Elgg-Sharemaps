@@ -73,6 +73,16 @@ return [
     'sharemaps:settings:leafletjs_toolbox_enabled' => 'Enable LeafletJS toolbox? (beta)', 
     'sharemaps:settings:leafletjs_toolbox_enabled:help' => 'Enable this if want to eneble the LeafletJS toolbox when edit a map. When changing this, you should invalidate the cache in order to  take effect. This is a beta feature.',
 
+    'sharemaps:settings:owner_map_enabled' => 'Enable the page with all maps of a user?',
+    'sharemaps:settings:owner_map_enabled:help' => 'Show all maps of a user on one map, with a checkbox list. A button for it is added to the list of the user\'s maps.',
+
+    // all maps of a user on one map
+    'collection:object:sharemaps:owner_map' => '%s\'s maps on one map',
+    'sharemaps:owner_map' => 'Show all on one map',
+    'sharemaps:owner_map:all' => 'Select all',
+    'sharemaps:owner_map:none' => 'Select none',
+    'sharemaps:owner_map:failed' => 'These maps could not be displayed:',
+
     // gpx statistics
     'sharemaps:gpx:distance' => 'Distance',
     'sharemaps:gpx:total_time' => 'Total time',

@@ -37,3 +37,27 @@
     gap: .25rem;
     min-width: 11rem;
 }
+
+#sharemaps-owner-map {
+    border: 3px solid #eee;
+    z-index: 10;
+}
+
+#sharemaps-owner-map .leaflet-control-layers-overlays {
+    max-width: 16rem;
+    overflow-y: auto;
+}
+
+.sharemaps-routes-toggle {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: .25rem;
+}
+
+.sharemaps-route-color {
+    display: inline-block;
+    width: .75rem;
+    height: .75rem;
+    margin: 0 .3rem;
+    border-radius: 2px;
+}

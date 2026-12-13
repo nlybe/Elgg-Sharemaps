@@ -73,6 +73,16 @@ return [
     'sharemaps:settings:leafletjs_toolbox_enabled' => 'Enable LeafletJS toolbox? (beta)', 
     'sharemaps:settings:leafletjs_toolbox_enabled:help' => 'Enable this if want to eneble the LeafletJS toolbox when edit a map. When changing this, you should invalidate the cache in order to  take effect. This is a beta feature.',
 
+    'sharemaps:settings:owner_map_enabled' => 'Ενεργοποίηση σελίδας με όλους τους χάρτες ενός χρήστη;',
+    'sharemaps:settings:owner_map_enabled:help' => 'Εμφάνιση όλων των χαρτών ενός χρήστη σε έναν χάρτη, με λίστα επιλογής. Προστίθεται σχετικό κουμπί στη λίστα των χαρτών του χρήστη.',
+
+    // all maps of a user on one map
+    'collection:object:sharemaps:owner_map' => 'Όλοι οι χάρτες του χρήστη %s',
+    'sharemaps:owner_map' => 'Όλοι σε έναν χάρτη',
+    'sharemaps:owner_map:all' => 'Επιλογή όλων',
+    'sharemaps:owner_map:none' => 'Αποεπιλογή όλων',
+    'sharemaps:owner_map:failed' => 'Δεν ήταν δυνατή η εμφάνιση των χαρτών:',
+
     // gpx statistics
     'sharemaps:gpx:distance' => 'Απόσταση',
     'sharemaps:gpx:total_time' => 'Συνολικός χρόνος',

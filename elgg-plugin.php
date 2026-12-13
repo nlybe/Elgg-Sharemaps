@@ -34,6 +34,7 @@ return [
 		'leaflet_draw_version' => '1.0.4',
 		'map_location' => 'before',
 		'leafletjs_toolbox_enable' => 'no',
+		'owner_map_enabled' => 'no',
     ],
     'actions' => [
 		'sharemaps/save' => [],
@@ -52,6 +53,10 @@ return [
         'collection:object:sharemaps:owner' => [
 			'path' => '/maps/owner/{username?}',
 			'resource' => 'sharemaps/owner',
+		],
+		'collection:object:sharemaps:owner_map' => [
+			'path' => '/maps/map/{username}',
+			'resource' => 'sharemaps/owner_map',
 		],
 		'collection:object:sharemaps:friends' => [
 			'path' => '/maps/friends/{username}',

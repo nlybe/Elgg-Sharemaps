@@ -103,3 +103,15 @@ echo elgg_view_field([
     '#label' => elgg_echo('sharemaps:settings:leafletjs_toolbox_enabled'),
     '#help' => elgg_echo('sharemaps:settings:leafletjs_toolbox_enabled:help'),
 ]);
+
+// Enable the page with all maps of a user on one map
+echo elgg_view_field([
+    '#type' => 'checkbox',
+    'name' => 'params[owner_map_enabled]',
+    'default' => 'no',
+    'switch' => true,
+    'value' => 'yes',
+    'checked' => ($plugin->owner_map_enabled === 'yes'),
+    '#label' => elgg_echo('sharemaps:settings:owner_map_enabled'),
+    '#help' => elgg_echo('sharemaps:settings:owner_map_enabled:help'),
+]);
