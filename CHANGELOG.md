@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.17
+
+- The distance, times, speeds and elevation of a GPX file (and heart rate, cadence and temperature, if recorded) are calculated on upload, saved and shown below the map
+- For GPX files uploaded with previous versions, they are calculated when the map is opened for editing
+- The distance is shown in list and full views, next to the date and the access level
+
 ## 5.16
 
 - Added colored markers with Font Awesome icons, based on Leaflet.awesome-markers

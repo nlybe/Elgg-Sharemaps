@@ -52,6 +52,9 @@ if ($uploaded_file && $uploaded_file->isValid()) {
         echo json_encode($result);
         exit;
 	}
+
+    // the statistics of the previous file do not apply anymore
+    $entity->setGpxStats();
 } 
 
 $result['status_msg'] = elgg_echo('sharemaps:upload:success');

@@ -30,3 +30,34 @@ function sharemaps_owner_block_menu(\Elgg\Event $event) {
 	
 	return $return;
 }
+
+/**
+ * Show the distance of a map in list and full views, next to the date and the access level
+ *
+ * @param \Elgg\Event $event 'view_vars', 'object/elements/imprint'
+ *
+ * @return array|null
+ */
+function sharemaps_imprint_distance(\Elgg\Event $event) {
+	$vars = $event->getValue();
+
+	$entity = elgg_extract('entity', $vars);
+	if (!$entity instanceof \ElggMap) {
+		return;
+	}
+
+	$distance = $entity->getGpxStats()['distance'] ?? null;
+	if ($distance === null) {
+		return;
+	}
+
+	$imprint = (array) elgg_extract('imprint', $vars, []);
+	$imprint['sharemaps_distance'] = [
+		'icon_name' => 'road',
+		'content' => number_format($distance / 1000, 1) . ' km',
+		'class' => 'elgg-listing-distance',
+	];
+	$vars['imprint'] = $imprint;
+
+	return $vars;
+}
