@@ -21,7 +21,6 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
     var drawnItems = new L.FeatureGroup();
     // Initialise the variable required for file object
     var file_obj;
-    var popupArray = {};
 
     Dropzone.autoDiscover = false;
 
@@ -126,9 +125,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                 var layer = e.layer;
                     type = e.layerType;
 
-                var layer_id = drawnItems.getLayerId(layer); 
-                // layers_arr_label[layer_id]='';
-                layer.bindPopup("<input name='layer_"+layer_id+"' id='layer_"+layer_id+"' type='text'>").openPopup();
+                layer.bindPopup(createLabelInput(L.stamp(layer))).openPopup();
                 drawnItems.addLayer(layer);
             });     
         
@@ -177,29 +174,13 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
             geojsonLayer.eachLayer(function(l){   
                 var json_data = l.toGeoJSON();
                 // console.log(json_data);
-                if (json_data.properties && json_data.properties.popupContent) {
-                    // layer_id = l._leaflet_id;
-                    // console.log('--->'+layer_id);
-                    l.bindPopup("<input name='layer_"+l._leaflet_id+"' id='layer_"+l._leaflet_id+"' type='text' value='"+json_data.properties.popupContent+"'>").openPopup();
-                    // l.bindPopup(json_data.properties.popupContent);
-                }
-                else {
-                    l.bindPopup("<input name='layer_"+l._leaflet_id+"' id='layer_"+l._leaflet_id+"' type='text'>").openPopup();
-                }
-                l.on('popupclose', onMarkerClick );
+                var label = json_data.properties && json_data.properties.popupContent;
+                l.bindPopup(createLabelInput(L.stamp(l), label)).openPopup();
 
-                // popupclose
                 drawnItems.addLayer(l);
             });
         }
 
-        function onMarkerClick(e) {
-            var popup = e.target.getPopup();
-            var chart_div = document.getElementById("layer_"+e._leaflet_id);
-            popup.setContent( chart_div );
-            popupArray[e._leaflet_id] = chart_div;
-        }
-        
         // if (map_objects_json) {
         //     var geojsonLayer = L.geoJson(map_objects_json);
         //     geojsonLayer.eachLayer(
@@ -217,26 +198,10 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
             $(this).submit(function(e){
                 var myLayer = L.geoJSON()
                 drawnItems.eachLayer(function(layer) {
-                    // // we close popup for saving current content
-                    // layer.closePopup();
-                    // console.log('start '+layer._leaflet_id);
-                    var tooltip = popupArray[layer._leaflet_id];
-                    // layer.openPopup();
-                    // var popup = layer.getPopup();
-                    // var content = popup.getContent();
-                    // console.log('xxx-->'+layer._leaflet_id+' - '+content);
-                    // tooltip = document.getElementById("layer_"+layer._leaflet_id).value;
-                    // console.log('yyy-->'+tooltip+' - '+layer._leaflet_id);
-                    // // console.log($('#layer_'+layer._leaflet_id).val());
                     var json_data = layer.toGeoJSON();
-                    if (Boolean(tooltip)) {
-                        // console.log('yes --> '+layer._leaflet_id + ' - '+tooltip);
-                        json_data.properties.popupContent = tooltip;
-                    }
-                    else {
-                        // console.log('no --> '+layer._leaflet_id + ' - '+tooltip);
-                        json_data.properties.popupContent = '';
-                    }
+                    var popup = layer.getPopup();
+                    var input = popup && popup.getContent();
+                    json_data.properties.popupContent = input ? input.value : '';
                     
                     // json_data['properties']['mtype'] = markers_arr[drawnItems.getLayerId(layer)];
                     myLayer.addData(json_data);
@@ -265,7 +230,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                 success: function (file, response) {
                     var json = JSON.parse(response);
                      if (json['error']) {
-                        elgg.register_error(json['status_msg']);
+                        system_messages.error(json['status_msg']);
                     }
                     else {
                         if (file_obj !== undefined) {
@@ -279,6 +244,22 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
         })
     });  
 });
+
+/**
+ * Create the input which holds the label of a shape
+ * 
+ * The label is user input, so it is set as a value instead of building HTML
+ * 
+ * @param {*} layer_id
+ * @param {*} label
+ */
+function createLabelInput(layer_id, label) {
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.name = input.id = 'layer_' + layer_id;
+    input.value = typeof label === 'string' ? label : '';
+    return input;
+}
 
 /**
  * Check if given string is in json format
@@ -316,6 +297,10 @@ function loadFileMap(map, map_type)  {
               endIconUrl: '/mod/sharemaps/graphics/pin-icon-end.png',
               wptIconUrls: '/mod/sharemaps/graphics/pin-icon-wpt.png',
               shadowUrl: '/mod/sharemaps/graphics/pin-shadow.png'
+            }
+        }).on('addpoint', function(e) {
+            if (e.point_type === 'waypoint') {
+                e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
             }
         }).on('loaded', function(e) {
             map.fitBounds(e.target.getBounds());

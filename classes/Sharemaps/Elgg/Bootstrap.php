@@ -64,6 +64,13 @@ class Bootstrap extends DefaultPluginBootstrap {
 			'exports' => 'sm_leaflet_googlemutant',
 		]);
 
+		// Leaflet autocomplete library. Both map scripts load it even when the
+		// Google API is disabled, so it must always wait for Leaflet
+		elgg_define_js('sm_leaflet_autocomplete', [
+			'deps' => ['sm_leaflet_js'],
+			'exports' => 'sm_leaflet_autocomplete',
+		]);
+
 		if (SharemapsOptions::isGoogleAPIEnabled()) {
 			// Google API library
 			$google_maps_api_key = SharemapsOptions::getGoogleAPIKey();

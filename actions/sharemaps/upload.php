@@ -7,8 +7,7 @@
 use Sharemaps\SharemapsOptions;
 
 if (!elgg_is_xhr()) {
-    register_error('Sorry, Ajax only!');
-    forward(REFERRER);
+    return elgg_error_response('Sorry, Ajax only!');
 }
 
 $result = [

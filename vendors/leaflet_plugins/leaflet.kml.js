@@ -1,3 +1,27 @@
+// Build popup content from text found in an uploaded file. The file is not
+// trusted, so any markup in it is dropped and only its text is shown.
+L.safePopupContent = function (titleTag, name, description) {
+	var toText = function (value) {
+		// DOMParser does not run scripts or load images of the parsed markup
+		var html = String(value || '').replace(/<br\s*\/?>|<\/(p|div|li|tr|h[1-6])>/gi, '$&\n');
+		var body = new window.DOMParser().parseFromString(html, 'text/html').body;
+		var hidden = body.querySelectorAll('script, style');
+		for (var i = 0; i < hidden.length; i++) {
+			hidden[i].parentNode.removeChild(hidden[i]);
+		}
+		return body.textContent.trim();
+	};
+
+	var container = document.createElement('div');
+	var title = container.appendChild(document.createElement(titleTag));
+	title.textContent = toText(name);
+	var text = container.appendChild(document.createElement('div'));
+	text.style.whiteSpace = 'pre-line';
+	text.textContent = toText(description);
+
+	return container;
+};
+
 L.KML = L.FeatureGroup.extend({
 	options: {
 		async: true
@@ -306,7 +330,7 @@ L.Util.extend(L.KML, {
 
 		if (name) {
 			layer.on('add', function () {
-				layer.bindPopup('<h2>' + name + '</h2>' + descr);
+				layer.bindPopup(L.safePopupContent('h2', name, descr));
 			});
 		}
 
