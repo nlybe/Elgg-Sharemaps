@@ -4,16 +4,14 @@
  * @package sharemaps
  */
 
-$guid = elgg_extract('guid', $vars, '');
+$guid = (int) elgg_extract('guid', $vars);
 
-// get the file
-$entity = elgg_call(ELGG_IGNORE_ACCESS, function() use ($guid) {
-	return get_entity($guid);
-});
+// only maps which the current user is allowed to view
+elgg_entity_gatekeeper($guid, 'object', ElggMap::SUBTYPE);
 
-if (!$entity) {
-	register_error(elgg_echo("sharemaps:download:failed"));
-	forward();
+$entity = get_entity($guid);
+if (!$entity->exists()) {
+	throw new \Elgg\Exceptions\Http\EntityNotFoundException();
 }
 
 $mime = $entity->getMimeType();

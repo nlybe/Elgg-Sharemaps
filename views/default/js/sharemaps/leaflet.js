@@ -96,6 +96,10 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
                   wptIconUrls: '/mod/sharemaps/graphics/pin-icon-wpt.png',
                   shadowUrl: '/mod/sharemaps/graphics/pin-shadow.png'
                 }
+            }).on('addpoint', function(e) {
+                if (e.point_type === 'waypoint') {
+                    e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
+                }
             }).on('loaded', function(e) {
                 map.fitBounds(e.target.getBounds());
             }).addTo(map);
@@ -110,7 +114,15 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
         }
 
         var map_objects = $("#mobjects").data("mobjects");   // get the map objects
-        L.geoJSON(map_objects, {}).addTo(map);
+        L.geoJSON(map_objects, {
+            onEachFeature: function (feature, layer) {
+                var label = feature.properties && feature.properties.popupContent;
+                if (typeof label === 'string' && label.trim()) {
+                    // the label is user input, so show it as text and not as HTML
+                    layer.bindPopup($('<div>').text(label)[0]);
+                }
+            }
+        }).addTo(map);
                     
     });
     
