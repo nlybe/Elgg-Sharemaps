@@ -112,6 +112,14 @@ class Bootstrap extends DefaultPluginBootstrap {
 		]);
 		elgg_register_external_file('css', 'sharemaps_leaflet_fullscreen_css', "//api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css");
 
+		// awesome markers, colored markers with Font Awesome icons (Font Awesome is loaded by Elgg)
+		elgg_define_js('sm_leaflet_awesome_markers', [
+			'deps' => ['sm_leaflet_js'],
+			'src' => "//cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.min.js",
+			'exports' => 'sm_leaflet_awesome_markers',
+		]);
+		elgg_register_external_file('css', 'sharemaps_leaflet_awesome_markers_css', "//cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css");
+
 		// dropzone.js library
 		elgg_define_js('sm_dropzone', [
 			'deps' => [],

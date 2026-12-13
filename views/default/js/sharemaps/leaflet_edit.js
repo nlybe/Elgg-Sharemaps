@@ -1,4 +1,6 @@
-define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_messages', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_draw', 'sm_dropzone', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant'], function ($, elgg, sm_settings, security, system_messages) {
+define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_messages', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_draw', 'sm_dropzone', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers'], function ($, elgg, sm_settings, security, system_messages) {
+
+    var markers = require('sharemaps/markers');
 
     // require('sm_leaflet_js');
     // require('sm_leaflet_gpx');
@@ -111,7 +113,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                     circlemarker: false, 
                     rectangle: true,
                     marker: {
-                    // icon: treeMarker
+                        icon: markers.iconFor()
                     }
                 },
                 edit: {
@@ -125,8 +127,9 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                 var layer = e.layer;
                     type = e.layerType;
 
-                layer.bindPopup(createLabelInput(L.stamp(layer))).openPopup();
+                bindForm(layer);
                 drawnItems.addLayer(layer);
+                layer.openPopup();
             });     
         
             map.on('L.Draw.Event.DELETED', function (e) {
@@ -172,11 +175,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
         if (map_objects_json) {
             var geojsonLayer = L.geoJson(map_objects_json);
             geojsonLayer.eachLayer(function(l){   
-                var json_data = l.toGeoJSON();
-                // console.log(json_data);
-                var label = json_data.properties && json_data.properties.popupContent;
-                l.bindPopup(createLabelInput(L.stamp(l), label)).openPopup();
-
+                bindForm(l, l.toGeoJSON().properties);
                 drawnItems.addLayer(l);
             });
         }
@@ -199,9 +198,9 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                 var myLayer = L.geoJSON()
                 drawnItems.eachLayer(function(layer) {
                     var json_data = layer.toGeoJSON();
-                    var popup = layer.getPopup();
-                    var input = popup && popup.getContent();
-                    json_data.properties.popupContent = input ? input.value : '';
+                    if (layer.sharemapsForm) {
+                        $.extend(json_data.properties, layer.sharemapsForm.getProperties());
+                    }
                     
                     // json_data['properties']['mtype'] = markers_arr[drawnItems.getLayerId(layer)];
                     myLayer.addData(json_data);
@@ -246,19 +245,14 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
 });
 
 /**
- * Create the input which holds the label of a shape
+ * Bind to a shape the popup with the inputs of its label and marker style
  * 
- * The label is user input, so it is set as a value instead of building HTML
- * 
- * @param {*} layer_id
- * @param {*} label
+ * @param {*} layer
+ * @param {*} properties
  */
-function createLabelInput(layer_id, label) {
-    var input = document.createElement('input');
-    input.type = 'text';
-    input.name = input.id = 'layer_' + layer_id;
-    input.value = typeof label === 'string' ? label : '';
-    return input;
+function bindForm(layer, properties) {
+    layer.sharemapsForm = require('sharemaps/markers').createForm(layer, properties);
+    layer.bindPopup(layer.sharemapsForm.element);
 }
 
 /**
@@ -281,6 +275,7 @@ function isJson(str) {
  * @param {*} map  
  */
 function loadFileMap(map, map_type)  {
+    var markers = require('sharemaps/markers');
     var map_url = $("#murl").data("murl");  // get the map URL
     var fobject;
     
@@ -292,12 +287,7 @@ function loadFileMap(map, map_type)  {
     if (map_type == 'gpx') {
         fobject = new L.GPX(map_url, {
             async: true,
-            marker_options: {
-              startIconUrl: '/mod/sharemaps/graphics/pin-icon-start.png',
-              endIconUrl: '/mod/sharemaps/graphics/pin-icon-end.png',
-              wptIconUrls: '/mod/sharemaps/graphics/pin-icon-wpt.png',
-              shadowUrl: '/mod/sharemaps/graphics/pin-shadow.png'
-            }
+            marker_options: markers.gpxOptions()
         }).on('addpoint', function(e) {
             if (e.point_type === 'waypoint') {
                 e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
@@ -313,6 +303,7 @@ function loadFileMap(map, map_type)  {
         fobject = new L.KML(map_url, {
             async: true
         }).on('loaded', function (e) {
+            markers.styleKml(e.target);
             map.fitBounds(e.target.getBounds());
         })
         .addTo(map);
