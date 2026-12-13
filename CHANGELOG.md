@@ -1,5 +1,9 @@
 # Change Log
 
+## 5.18
+
+- The label, icon and color of GPX waypoints and KML points can be changed in their popup, when editing a map. The uploaded file is not modified
+
 ## 5.17
 
 - The distance, times, speeds and elevation of a GPX file (and heart rate, cadence and temperature, if recorded) are calculated on upload, saved and shown below the map

@@ -46,3 +46,10 @@ echo elgg_view_field([
     'name' => 'map_objects',
     'value' => $map_objects?$map_objects:'',
 ]);
+
+echo elgg_view_field([
+    '#type' => 'hidden',
+    'id' => 'route_markers',
+    'name' => 'route_markers',
+    'value' => $entity instanceof ElggMap ? (string) $entity->route_markers : '',
+]);

@@ -334,6 +334,9 @@ L.Util.extend(L.KML, {
 			});
 		}
 
+		// lets the label of a point be edited
+		layer.placemark = {name: name, description: descr};
+
 		return layer;
 	},
 

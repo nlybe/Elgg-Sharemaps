@@ -90,6 +90,8 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
         var map_url = $("#murl").data("murl");  // get the map URL
         var map_type = $("#mtype").data("mtype");   // get the map file type
 
+        var stylePoint = markers.routePoints($("#mroutemarkers").data("mroutemarkers"));
+
         if (map_type == 'gpx') {
             new L.GPX(map_url, {
                 async: true,
@@ -97,7 +99,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
             }).on('addpoint', function(e) {
                 markers.toRoutePane(e.point, e.point_type);
                 if (e.point_type === 'waypoint') {
-                    e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
+                    stylePoint(e.point, $(e.element).children('name').text(), $(e.element).children('desc').text());
                 }
             }).on('loaded', function(e) {
                 map.fitBounds(e.target.getBounds());
@@ -107,7 +109,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
             fobject = new L.KML(map_url, {
                 async: true
             }).on('loaded', function (e) {
-                markers.styleKml(e.target);
+                markers.styleKml(e.target, stylePoint);
                 map.fitBounds(e.target.getBounds());
             })
             .addTo(map);

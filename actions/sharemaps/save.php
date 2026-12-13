@@ -8,6 +8,8 @@
 $title = trim(get_input("title"));
 $description = get_input("description");
 $map_objects = get_input("map_objects");
+// JSON which is only shown as text, so it must not pass through the HTML filter
+$route_markers = get_input("route_markers", null, false);
 $access_id = (int) get_input("access_id");
 $tags = get_input("tags");
 $guid = (int) get_input('file_guid');
@@ -36,6 +38,9 @@ else {
 $entity->title = $title;
 $entity->description = $description;
 $entity->map_objects = $map_objects;
+if (is_string($route_markers) && ($route_markers === '' || is_array(json_decode($route_markers, true)))) {
+	$entity->route_markers = $route_markers;
+}
 $entity->access_id = $access_id;
 $entity->tags = elgg_string_to_array($tags);
 $entity->comments_on = $comments_on;

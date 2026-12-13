@@ -23,6 +23,8 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
     var drawnItems = new L.FeatureGroup();
     // Initialise the variable required for file object
     var file_obj;
+    // applies the user changes to the points of the file
+    var stylePoint;
 
     Dropzone.autoDiscover = false;
 
@@ -172,9 +174,15 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
         //     // });
         // });
             
+        // every change of a file point is kept in a hidden input, to be saved with the map
+        var $route_markers = $('#route_markers');
+        stylePoint = markers.routePoints(isJson($route_markers.val()) || {}, function (value) {
+            $route_markers.val(value);
+        });
+
         // load the file maps
         // statistics of maps uploaded before this feature are saved here
-        file_obj = loadFileMap(map, 'undefined', !$('#mtype').data('hasStats'));
+        file_obj = loadFileMap(map, 'undefined', !$('#mtype').data('hasStats'), stylePoint);
         
         // add existing map object to map throught the editable FeatureGroup drawnItems
         var map_objects = $('#map_objects').val();
@@ -242,7 +250,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                         if (file_obj !== undefined) {
                             file_obj.remove();
                         }
-                        file_obj = loadFileMap(map, json['map_type'], true);
+                        file_obj = loadFileMap(map, json['map_type'], true, stylePoint);
                         system_messages.success(json['status_msg']);
                     }
                 },
@@ -282,8 +290,9 @@ function isJson(str) {
  * @param {*} map  
  * @param {*} map_type 
  * @param {boolean} save_stats whether to store the statistics of a GPX file
+ * @param {Function} stylePoint applies the user changes to a point of the file
  */
-function loadFileMap(map, map_type, save_stats)  {
+function loadFileMap(map, map_type, save_stats, stylePoint)  {
     var markers = require('sharemaps/markers');
     // a new file has the same URL as the previous one, so avoid a cached response
     var map_url = $("#murl").data("murl") + '&r=' + Date.now();
@@ -301,7 +310,7 @@ function loadFileMap(map, map_type, save_stats)  {
         }).on('addpoint', function(e) {
             markers.toRoutePane(e.point, e.point_type);
             if (e.point_type === 'waypoint') {
-                e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
+                stylePoint(e.point, $(e.element).children('name').text(), $(e.element).children('desc').text());
             }
         }).on('loaded', function(e) {
             map.fitBounds(e.target.getBounds());
@@ -317,7 +326,7 @@ function loadFileMap(map, map_type, save_stats)  {
         fobject = new L.KML(map_url, {
             async: true
         }).on('loaded', function (e) {
-            markers.styleKml(e.target);
+            markers.styleKml(e.target, stylePoint);
             map.fitBounds(e.target.getBounds());
         })
         .addTo(map);
