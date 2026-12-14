@@ -28,6 +28,14 @@ if (!$entity instanceof ElggMap) {
 }
 echo elgg_view_field($file_input_options);
 
+// shown by leaflet_edit.js while a file is being uploaded
+echo elgg_format_element('div', [
+    'id' => 'sharemaps-upload-progress',
+    'role' => 'status',
+    'style' => 'display:none;',
+    'data-error' => elgg_echo('sharemaps:file:uploadfailed'),
+], elgg_view_icon('spinner', ['class' => 'fa-spin']) . ' ' . elgg_echo('sharemaps:upload:progress'));
+
 $map_height = SharemapsOptions::getMapHeight();
 echo elgg_format_element('div', ['id' => 'mapid', 'style' => "height: {$map_height}px;"], '');
 

@@ -38,6 +38,7 @@ return [
     // status messages
     'sharemaps:save:success' => "Ο χάρτης σας αποθηκεύτηκε επιτυχώς",
     'sharemaps:upload:success' => "Το αρχείο φορτώθηκε επιτυχώς στο χάρτη",
+    'sharemaps:upload:progress' => 'Το αρχείο ανεβαίνει, παρακαλώ περιμένετε...',
 
     // errror messages
     'sharemaps:none' => "Δεν βρέθηκαν χάρτες",

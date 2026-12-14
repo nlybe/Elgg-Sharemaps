@@ -241,6 +241,21 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
             $("#file_upload").dropzone({
                 maxFiles: 2000,
                 url: action_url,
+                // 5 minutes, for large files on slow connections (the default is 30 seconds)
+                timeout: 5 * 60 * 1000,
+                sending: function () {
+                    $('#sharemaps-upload-progress').show();
+                },
+                // fires after the last file, whether it succeeded or failed
+                queuecomplete: function () {
+                    $('#sharemaps-upload-progress').hide();
+                },
+                // the request failed, or Dropzone rejected the file before sending it
+                error: function (file, message, xhr) {
+                    var text = $('#sharemaps-upload-progress').data('error');
+                    // without a request the message is Dropzone's own reason, e.g. file too big
+                    system_messages.error(xhr ? text : message);
+                },
                 success: function (file, response) {
                     var json = JSON.parse(response);
                      if (json['error']) {

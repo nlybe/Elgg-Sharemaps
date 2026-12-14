@@ -8,6 +8,7 @@
 - Elevation profile below the map of a route, from the elevation data of its GPX or KML file. Hovering or touching it shows the elevation and distance, and the position on the map. It is disabled by default and can be enabled in the plugin settings
 - The thumbnail of a map in lists can be the shape of its route (default for new maps), an activity icon (motorcycle, hiking, running, cycling and others) on a colored tile, or the profile picture of its owner
 - Maps uploaded with previous versions keep the profile picture, unless the new plugin setting applies the route shape to all maps
+- A progress icon is shown while a map file is being uploaded, and an error message if the upload fails. The upload time limit is raised from 30 seconds to 5 minutes
 
 
 ## 5.17

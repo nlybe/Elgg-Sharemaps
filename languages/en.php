@@ -38,6 +38,7 @@ return [
     // status messages
     'sharemaps:save:success' => "Your map was successfully saved",
     'sharemaps:upload:success' => "The uploaded file was successfully load on map",
+    'sharemaps:upload:progress' => 'Uploading file, please wait...',
 
     // errror messages
     'sharemaps:none' => "No maps",
