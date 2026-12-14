@@ -24,7 +24,7 @@ if (elgg_is_logged_in()) {
 	elgg_register_menu_item('title', [
 		'name' => 'download',
 		'text' => elgg_echo('download'),
-		'href' => $entity->getDownloadURL(),
+		'href' => elgg_generate_url('download:object:sharemaps', ['guid' => $entity->guid]),
 		'icon' => 'download',
 		'link_class' => 'elgg-button elgg-button-action',
 	]);

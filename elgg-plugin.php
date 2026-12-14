@@ -128,6 +128,13 @@ return [
 			'path' => '/maps/filepath/{guid}',
 			'resource' => 'sharemaps/filepath',
 		],
+		'download:object:sharemaps' => [
+			'path' => '/maps/download/{guid}',
+			'resource' => 'sharemaps/download',
+			'middleware' => [
+				\Elgg\Router\Middleware\Gatekeeper::class,
+			],
+		],
     ],
 	'events' => [
 		'register' => [
