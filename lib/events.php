@@ -5,6 +5,7 @@
  */
 
 use Sharemaps\SharemapsOptions;
+use Sharemaps\Thumbnail;
 
  /**
  * Add a menu item to an ownerblock
@@ -65,6 +66,41 @@ function sharemaps_imprint_distance(\Elgg\Event $event) {
 		'class' => 'elgg-listing-distance',
 	];
 	$vars['imprint'] = $imprint;
+
+	return $vars;
+}
+
+/**
+ * Show the chosen thumbnail of a map in list and full views
+ *
+ * @param \Elgg\Event $event 'view_vars', 'object/elements/summary/icon'
+ *
+ * @return array|null
+ */
+function sharemaps_thumbnail(\Elgg\Event $event) {
+	$vars = $event->getValue();
+
+	$entity = elgg_extract('entity', $vars);
+	// only the default icon is replaced, not one which a view has set
+	if (!$entity instanceof \ElggMap || elgg_extract('icon', $vars) !== true || isset($vars['icon_entity'])) {
+		return;
+	}
+
+	switch (Thumbnail::getType($entity)) {
+		case Thumbnail::TYPE_ICON:
+			$vars['icon'] = Thumbnail::viewTile($entity, elgg_extract('icon_size', $vars, 'small'));
+			break;
+		case Thumbnail::TYPE_AVATAR:
+			// an icon may remain from the time the plugin setting applied to all maps
+			$vars['icon_entity'] = $entity->getOwnerEntity();
+			break;
+		default:
+			// images of older maps are created the first time they are listed. Without one, the avatar is shown
+			if (!$entity->thumbnail_empty && !$entity->hasIcon('master')) {
+				Thumbnail::generate($entity);
+			}
+			return;
+	}
 
 	return $vars;
 }

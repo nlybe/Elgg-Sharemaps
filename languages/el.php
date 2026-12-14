@@ -159,5 +159,21 @@ return [
     'sharemaps:marker:color:gray' => 'Γκρι',
     'sharemaps:marker:color:black' => 'Μαύρο',
 
+    // thumbnails
+    'sharemaps:thumbnail' => 'Μικρογραφία',
+    'sharemaps:thumbnail:help' => 'Η εικόνα του χάρτη στις λίστες',
+    'sharemaps:thumbnail:route' => 'Σχήμα της διαδρομής',
+    'sharemaps:thumbnail:icon' => 'Εικονίδιο',
+    'sharemaps:thumbnail:avatar' => 'Φωτογραφία προφίλ',
+    'sharemaps:thumbnail:activity:motorcycle' => 'Μοτοσυκλέτα',
+    'sharemaps:thumbnail:activity:hiking' => 'Πεζοπορία',
+    'sharemaps:thumbnail:activity:running' => 'Τρέξιμο',
+    'sharemaps:thumbnail:activity:cycling' => 'Ποδηλασία',
+    'sharemaps:thumbnail:activity:road-cycling' => 'Ποδηλασία δρόμου',
+    'sharemaps:thumbnail:activity:mountain-biking' => 'Ορεινή ποδηλασία',
+    'sharemaps:thumbnail:activity:gravel-riding' => 'Ποδηλασία gravel',
+    'sharemaps:thumbnail:activity:enduro-biking' => 'Ποδηλασία enduro',
+    'sharemaps:thumbnail:activity:car-riding' => 'Αυτοκίνητο',
+    'sharemaps:settings:thumbnail_apply_all' => 'Μικρογραφία με το σχήμα της διαδρομής σε όλους τους χάρτες;',
+    'sharemaps:settings:thumbnail_apply_all:help' => 'Εμφάνιση του σχήματος της διαδρομής και στους χάρτες που ανέβηκαν πριν από αυτή τη λειτουργία. Δεν επηρεάζονται οι χάρτες των οποίων ο κάτοχος έχει επιλέξει μικρογραφία.',
 ];
-

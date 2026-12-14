@@ -157,6 +157,15 @@ class SharemapsOptions {
     }
 
     /**
+     * Check if maps without an own thumbnail choice show the shape of their route
+     * 
+     * @return boolean
+     */
+    Public Static function isRouteThumbnailForAll() {
+        return elgg_get_plugin_setting('thumbnail_apply_all', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
      * Prepare the upload/edit form variables
      *
      * @param SharemapsPluginMap $sharemaps
@@ -173,6 +182,9 @@ class SharemapsOptions {
             'tags' => '',
             'container_guid' => elgg_get_page_owner_guid(),
             'comments_on' => '',
+            'thumbnail_type' => $sharemaps ? Thumbnail::getType($sharemaps) : Thumbnail::TYPE_ROUTE,
+            'thumbnail_icon' => Thumbnail::DEFAULT_ICON,
+            'thumbnail_color' => Thumbnail::DEFAULT_COLOR,
             'guid' => null,
             'entity' => $sharemaps,
         );

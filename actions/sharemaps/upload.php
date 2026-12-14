@@ -5,6 +5,7 @@
  */
 
 use Sharemaps\SharemapsOptions;
+use Sharemaps\Thumbnail;
 
 if (!elgg_is_xhr()) {
     return elgg_error_response('Sorry, Ajax only!');
@@ -55,6 +56,8 @@ if ($uploaded_file && $uploaded_file->isValid()) {
 
     // the statistics of the previous file do not apply anymore
     $entity->setGpxStats();
+
+    Thumbnail::refresh($entity);
 } 
 
 $result['status_msg'] = elgg_echo('sharemaps:upload:success');

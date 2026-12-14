@@ -4,6 +4,8 @@
  * @package sharemaps
  */
 
+use Sharemaps\Thumbnail;
+
 // Get variables
 $title = trim(get_input("title"));
 $description = get_input("description");
@@ -15,6 +17,9 @@ $tags = get_input("tags");
 $guid = (int) get_input('file_guid');
 $container_guid = (int) get_input('container_guid', elgg_get_logged_in_user_guid());
 $comments_on = get_input("comments_on");
+$thumbnail_type = get_input('thumbnail_type');
+$thumbnail_icon = get_input('thumbnail_icon');
+$thumbnail_color = get_input('thumbnail_color');
 
 elgg_make_sticky_form('sharemaps');
 
@@ -29,6 +34,7 @@ if ($guid == 0) {
 	$new = true;
 } 
 else {
+	$new = false;
 	$entity = get_entity($guid);
 	if (!$entity instanceof ElggMap || !$entity->canEdit()) {
 		return elgg_error_response(elgg_echo('sharemaps:save:failed'));
@@ -45,9 +51,25 @@ $entity->access_id = $access_id;
 $entity->tags = elgg_string_to_array($tags);
 $entity->comments_on = $comments_on;
 
+if (!in_array($thumbnail_type, Thumbnail::TYPES)) {
+	$thumbnail_type = $new ? Thumbnail::TYPE_ROUTE : null;
+}
+// an older map gets an own choice only if it was changed, so that the plugin setting still applies to it
+if ($thumbnail_type && ($new || $entity->thumbnail_type || $thumbnail_type !== Thumbnail::getType($entity))) {
+	$entity->thumbnail_type = $thumbnail_type;
+}
+if (array_key_exists((string) $thumbnail_icon, Thumbnail::ICONS)) {
+	$entity->thumbnail_icon = $thumbnail_icon;
+}
+if (in_array($thumbnail_color, Thumbnail::COLORS)) {
+	$entity->thumbnail_color = $thumbnail_color;
+}
+
 if (!$entity->save()) {
 	return elgg_error_response(elgg_echo('sharemaps:save:failed'));
 }
+
+Thumbnail::refresh($entity);
 
 // map saved so clear sticky form
 elgg_clear_sticky_form('sharemaps');

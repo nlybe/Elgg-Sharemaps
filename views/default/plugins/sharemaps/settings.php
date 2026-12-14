@@ -139,3 +139,15 @@ echo elgg_view_field([
     '#label' => elgg_echo('sharemaps:settings:elevation_profile_enabled'),
     '#help' => elgg_echo('sharemaps:settings:elevation_profile_enabled:help'),
 ]);
+
+// Route shape as thumbnail also for maps without an own choice
+echo elgg_view_field([
+    '#type' => 'checkbox',
+    'name' => 'params[thumbnail_apply_all]',
+    'default' => 'no',
+    'switch' => true,
+    'value' => 'yes',
+    'checked' => ($plugin->thumbnail_apply_all === 'yes'),
+    '#label' => elgg_echo('sharemaps:settings:thumbnail_apply_all'),
+    '#help' => elgg_echo('sharemaps:settings:thumbnail_apply_all:help'),
+]);

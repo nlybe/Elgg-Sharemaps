@@ -130,3 +130,71 @@
     font-weight: 600;
     pointer-events: none;
 }
+
+.sharemaps-thumbnail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.sharemaps-thumbnail,
+.sharemaps-thumbnail:hover,
+.sharemaps-thumbnail:focus {
+    color: #fff;
+    text-decoration: none;
+}
+
+.sharemaps-thumbnail-blue {
+    background: #38a9dc;
+}
+
+.sharemaps-thumbnail-darkblue {
+    background: #00649f;
+}
+
+.sharemaps-thumbnail-cadetblue {
+    background: #436978;
+}
+
+.sharemaps-thumbnail-green {
+    background: #72b026;
+}
+
+.sharemaps-thumbnail-darkgreen {
+    background: #728224;
+}
+
+.sharemaps-thumbnail-orange {
+    background: #f69730;
+}
+
+.sharemaps-thumbnail-red {
+    background: #d63e2a;
+}
+
+.sharemaps-thumbnail-darkred {
+    background: #a03336;
+}
+
+.sharemaps-thumbnail-purple {
+    background: #d152b8;
+}
+
+.sharemaps-thumbnail-darkpurple {
+    background: #5b396b;
+}
+
+.sharemaps-thumbnail-gray {
+    background: #575757;
+}
+
+.sharemaps-thumbnail-black {
+    background: #303030;
+}
+
+#sharemaps-thumbnail-preview {
+    width: 100px;
+    height: 100px;
+    font-size: 50px;
+}

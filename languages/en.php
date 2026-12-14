@@ -159,5 +159,21 @@ return [
     'sharemaps:marker:color:gray' => 'Gray',
     'sharemaps:marker:color:black' => 'Black',
 
+    // thumbnails
+    'sharemaps:thumbnail' => 'Thumbnail',
+    'sharemaps:thumbnail:help' => 'The picture of the map in lists',
+    'sharemaps:thumbnail:route' => 'Shape of the route',
+    'sharemaps:thumbnail:icon' => 'Icon',
+    'sharemaps:thumbnail:avatar' => 'Profile picture',
+    'sharemaps:thumbnail:activity:motorcycle' => 'Motorcycle',
+    'sharemaps:thumbnail:activity:hiking' => 'Hiking',
+    'sharemaps:thumbnail:activity:running' => 'Running',
+    'sharemaps:thumbnail:activity:cycling' => 'Cycling',
+    'sharemaps:thumbnail:activity:road-cycling' => 'Road cycling',
+    'sharemaps:thumbnail:activity:mountain-biking' => 'Mountain biking',
+    'sharemaps:thumbnail:activity:gravel-riding' => 'Gravel riding',
+    'sharemaps:thumbnail:activity:enduro-biking' => 'Enduro biking',
+    'sharemaps:thumbnail:activity:car-riding' => 'Car',
+    'sharemaps:settings:thumbnail_apply_all' => 'Route shape thumbnail for all maps?',
+    'sharemaps:settings:thumbnail_apply_all:help' => 'Show the shape of the route also for maps uploaded before this feature. Maps whose owner has chosen a thumbnail are not affected.',
 ];
-

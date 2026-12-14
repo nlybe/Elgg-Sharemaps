@@ -47,6 +47,7 @@ return [
 		'owner_map_enabled' => 'no',
 		'map_collections_enabled' => 'no',
 		'elevation_profile_enabled' => 'no',
+		'thumbnail_apply_all' => 'no',
     ],
     'actions' => [
 		'sharemaps/save' => [],
@@ -137,6 +138,9 @@ return [
 		'view_vars' => [
 			'object/elements/imprint' => [
 				'sharemaps_imprint_distance' => [],
+			],
+			'object/elements/summary/icon' => [
+				'sharemaps_thumbnail' => [],
 			],
 		],
 	],
