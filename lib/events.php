@@ -40,6 +40,24 @@ function sharemaps_owner_block_menu(\Elgg\Event $event) {
 }
 
 /**
+ * Open the form of a new map as a popup, from the title button
+ *
+ * @param \Elgg\Event $event 'register', 'menu:title'
+ *
+ * @return void
+ */
+function sharemaps_title_menu_lightbox(\Elgg\Event $event) {
+	$add_url = elgg_generate_url('add:object:sharemaps');
+
+	foreach ($event->getValue() as $item) {
+		// the trailing slash keeps other routes, like the one of collections, out
+		if ($item->getName() === 'add' && str_starts_with((string) $item->getHref(), "{$add_url}/")) {
+			$item->addLinkClass('elgg-lightbox');
+		}
+	}
+}
+
+/**
  * Show the distance of a map in list and full views, next to the date and the access level
  *
  * @param \Elgg\Event $event 'view_vars', 'object/elements/imprint'

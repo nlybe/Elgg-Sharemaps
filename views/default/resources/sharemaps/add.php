@@ -17,20 +17,25 @@ if (!$page_owner->canWriteToContainer(0, 'object', 'sharemaps')) {
 	throw new \Elgg\EntityPermissionsException();
 }
 
+$body_vars = SharemapsOptions::sharemaps_prepare_form_vars();
+$body_vars['container_guid'] = $page_owner->guid;
+
+$form = elgg_view_form('sharemaps/add', [
+	'action' => elgg_generate_action_url('sharemaps/save', [], false),
+], $body_vars);
+
+// opened as a popup
+if (elgg_is_xhr()) {
+	echo elgg_view_module('info', $title, $form, ['class' => 'sharemaps-add-popup']);
+	return;
+}
+
 elgg_push_breadcrumb(elgg_echo('sharemaps'), 'maps');
 elgg_push_collection_breadcrumbs('object', 'sharemaps', $page_owner);
 elgg_push_breadcrumb($title);
 
-$body_vars = SharemapsOptions::sharemaps_prepare_form_vars();
-$content = elgg_view_form('sharemaps/edit', [
-	'enctype' => 'multipart/form-data',
-	'action' => 'action/sharemaps/save'
-], $body_vars);
-
-$body = elgg_view_layout('content', array(
-	'content' => $content,
+echo elgg_view_page($title, [
 	'title' => $title,
-	'filter' => '',
-));
-
-echo elgg_view_page($title, $body);
+	'content' => $form,
+	'filter' => false,
+]);

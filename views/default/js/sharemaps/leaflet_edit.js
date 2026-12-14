@@ -257,12 +257,15 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'elgg/security', 'elgg/system_me
                     system_messages.error(xhr ? text : message);
                 },
                 success: function (file, response) {
-                    var json = JSON.parse(response);
-                     if (json['error']) {
-                        system_messages.error(json['status_msg']);
+                    // an exception here would stop Dropzone before 'queuecomplete',
+                    // which leaves the progress indicator on the page
+                    var json = isJson(response);
+                    if (!json || json['error']) {
+                        system_messages.error(json ? json['status_msg'] : $('#sharemaps-upload-progress').data('error'));
                     }
                     else {
-                        if (file_obj !== undefined) {
+                        // false if the map had no file
+                        if (file_obj) {
                             file_obj.remove();
                         }
                         file_obj = loadFileMap(map, json['map_type'], true, stylePoint);

@@ -26,6 +26,7 @@ return [
     'sharemaps:numbertodisplay' => 'Αριθμός χαρτών για εμφάνιση',
 	
     // form
+    'sharemaps:add:continue' => "Δημιουργία και επεξεργασία χάρτη",
     'sharemaps:add:requiredfields' => "Τα πεδία με αστερίσκο (*) είναι υποχρεωτικά",
     'sharemaps:add:title:help' => "Εισάγετε τίτλο του χάρτη",
     'sharemaps:add:description:help' => "Εισάγετε περιγραφή του χάρτη",

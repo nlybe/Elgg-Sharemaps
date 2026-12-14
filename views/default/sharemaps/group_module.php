@@ -38,6 +38,7 @@ if ($group->canWriteToContainer(0, 'object', 'sharemaps')) {
 	$new_link = elgg_view('output/url', [
 		'href' => elgg_generate_url('add:object:sharemaps', ['guid' => $group->guid]),
 		'text' => elgg_echo('add:object:map'),
+		'class' => 'elgg-lightbox',
 		'is_trusted' => true,
 	]);
 }

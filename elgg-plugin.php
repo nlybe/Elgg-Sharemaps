@@ -134,6 +134,9 @@ return [
 			'menu:owner_block' => [
 				'sharemaps_owner_block_menu' => []
 			],
+			'menu:title' => [
+				'sharemaps_title_menu_lightbox' => [],
+			],
 		],
 		'view_vars' => [
 			'object/elements/imprint' => [

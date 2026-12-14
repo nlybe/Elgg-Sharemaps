@@ -26,6 +26,7 @@ return [
     'sharemaps:numbertodisplay' => 'Number of maps to display',
 	
     // form
+    'sharemaps:add:continue' => "Create and edit map",
     'sharemaps:add:requiredfields' => "Fields with an asterisk (*) are required",
     'sharemaps:add:title:help' => "Set the title of the map",
     'sharemaps:add:description:help' => "Enter a description for the map",
