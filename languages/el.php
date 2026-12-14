@@ -79,6 +79,9 @@ return [
     'sharemaps:settings:map_collections_enabled' => 'Ενεργοποίηση συλλογών χαρτών;',
     'sharemaps:settings:map_collections_enabled:help' => 'Οι χρήστες μπορούν να ομαδοποιούν χάρτες τους σε μια συλλογή, η οποία τους εμφανίζει μαζί σε έναν χάρτη. Με την απενεργοποίηση οι υπάρχουσες συλλογές αποκρύπτονται, χωρίς να διαγράφονται.',
 
+    'sharemaps:settings:elevation_profile_enabled' => 'Ενεργοποίηση υψομετρικού προφίλ;',
+    'sharemaps:settings:elevation_profile_enabled:help' => 'Εμφάνιση διαγράμματος του υψομέτρου κατά μήκος της διαδρομής κάτω από τον χάρτη, εφόσον το αρχείο GPX ή KML περιέχει δεδομένα υψομέτρου.',
+
     // map collections
     'collection:object:sharemaps-group' => 'Συλλογές χαρτών',
     'collection:object:sharemaps-group:all' => 'Όλες οι συλλογές χαρτών',
@@ -99,6 +102,9 @@ return [
     'sharemaps:multi_map:all' => 'Επιλογή όλων',
     'sharemaps:multi_map:none' => 'Αποεπιλογή όλων',
     'sharemaps:multi_map:failed' => 'Δεν ήταν δυνατή η εμφάνιση των χαρτών:',
+
+    // elevation profile
+    'sharemaps:elevation:title' => 'Υψομετρικό προφίλ',
 
     // gpx statistics
     'sharemaps:gpx:distance' => 'Απόσταση',

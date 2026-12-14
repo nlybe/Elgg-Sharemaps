@@ -79,6 +79,9 @@ return [
     'sharemaps:settings:map_collections_enabled' => 'Enable map collections?',
     'sharemaps:settings:map_collections_enabled:help' => 'Users can group some of their maps into a collection, which shows them together on one map. Disabling it hides the existing collections, without deleting them.',
 
+    'sharemaps:settings:elevation_profile_enabled' => 'Enable the elevation profile?',
+    'sharemaps:settings:elevation_profile_enabled:help' => 'Show a diagram of the elevation along the route below the map, if its GPX or KML file has elevation data.',
+
     // map collections
     'collection:object:sharemaps-group' => 'Map collections',
     'collection:object:sharemaps-group:all' => 'All map collections',
@@ -99,6 +102,9 @@ return [
     'sharemaps:multi_map:all' => 'Select all',
     'sharemaps:multi_map:none' => 'Select none',
     'sharemaps:multi_map:failed' => 'These maps could not be displayed:',
+
+    // elevation profile
+    'sharemaps:elevation:title' => 'Elevation profile',
 
     // gpx statistics
     'sharemaps:gpx:distance' => 'Distance',

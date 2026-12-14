@@ -127,3 +127,15 @@ echo elgg_view_field([
     '#label' => elgg_echo('sharemaps:settings:map_collections_enabled'),
     '#help' => elgg_echo('sharemaps:settings:map_collections_enabled:help'),
 ]);
+
+// Enable the elevation profile below the map of a route
+echo elgg_view_field([
+    '#type' => 'checkbox',
+    'name' => 'params[elevation_profile_enabled]',
+    'default' => 'no',
+    'switch' => true,
+    'value' => 'yes',
+    'checked' => ($plugin->elevation_profile_enabled === 'yes'),
+    '#label' => elgg_echo('sharemaps:settings:elevation_profile_enabled'),
+    '#help' => elgg_echo('sharemaps:settings:elevation_profile_enabled:help'),
+]);

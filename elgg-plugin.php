@@ -46,6 +46,7 @@ return [
 		'leafletjs_toolbox_enable' => 'no',
 		'owner_map_enabled' => 'no',
 		'map_collections_enabled' => 'no',
+		'elevation_profile_enabled' => 'no',
     ],
     'actions' => [
 		'sharemaps/save' => [],

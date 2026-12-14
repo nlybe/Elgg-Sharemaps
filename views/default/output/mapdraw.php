@@ -24,4 +24,11 @@ echo elgg_format_element('div', ['id' => 'mobjects', 'data-mobjects' => $entity-
 
 echo elgg_format_element('div', ['id' => 'mroutemarkers', 'data-mroutemarkers' => $entity->route_markers, 'style' => 'display:none;'], "");
 
+if (SharemapsOptions::isElevationProfileEnabled()) {
+	echo elgg_format_element('div', ['id' => 'sharemaps-elevation', 'class' => 'sharemaps-elevation', 'style' => 'display:none;'],
+		elgg_format_element('h3', [], elgg_echo('sharemaps:elevation:title')) .
+		elgg_format_element('div', ['class' => 'sharemaps-elevation-plot'], '')
+	);
+}
+
 echo elgg_view('sharemaps/gpx_stats', ['entity' => $entity]);

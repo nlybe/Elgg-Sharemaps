@@ -148,6 +148,15 @@ class SharemapsOptions {
     }
 
     /**
+     * Check if the elevation profile of routes is enabled
+     * 
+     * @return boolean
+     */
+    Public Static function isElevationProfileEnabled() {
+        return elgg_get_plugin_setting('elevation_profile_enabled', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
      * Prepare the upload/edit form variables
      *
      * @param SharemapsPluginMap $sharemaps

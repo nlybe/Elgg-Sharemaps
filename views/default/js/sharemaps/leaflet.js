@@ -1,6 +1,7 @@
-define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers'], function ($, elgg, sm_settings) {
+define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers', 'sharemaps/elevation'], function ($, elgg, sm_settings) {
 
     var markers = require('sharemaps/markers');
+    var elevation = require('sharemaps/elevation');
 
     // require('sm_leaflet_js');
     // require('sm_leaflet_gpx');
@@ -103,6 +104,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
                 }
             }).on('loaded', function(e) {
                 map.fitBounds(e.target.getBounds());
+                elevation.show(map, e.element, map_type);
             }).addTo(map);
         }
         else if (map_type == 'kml') {
@@ -111,6 +113,7 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
             }).on('loaded', function (e) {
                 markers.styleKml(e.target, stylePoint);
                 map.fitBounds(e.target.getBounds());
+                elevation.show(map, e.xml, map_type);
             })
             .addTo(map);
         }

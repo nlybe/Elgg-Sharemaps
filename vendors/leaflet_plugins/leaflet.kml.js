@@ -88,7 +88,7 @@ L.KML = L.FeatureGroup.extend({
 			this.addLayer(layers[i]);
 		}
 		this.latLngs = L.KML.getLatLngs(xml);
-		this.fire('loaded');
+		this.fire('loaded', {xml: xml});
 	},
 
 	latLngs: []

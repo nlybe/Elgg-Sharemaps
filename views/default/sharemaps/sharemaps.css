@@ -70,3 +70,63 @@
     max-height: 20rem;
     overflow-y: auto;
 }
+
+.sharemaps-elevation {
+    margin: .75rem 0;
+}
+
+.sharemaps-elevation-plot {
+    position: relative;
+    padding-top: 1.5rem;
+}
+
+.sharemaps-elevation svg {
+    display: block;
+    overflow: visible;
+    touch-action: pan-y;
+}
+
+.sharemaps-elevation text {
+    fill: currentColor;
+    font-size: .7rem;
+    opacity: .7;
+}
+
+.sharemaps-elevation-grid,
+.sharemaps-elevation-cursor {
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: .12;
+}
+
+.sharemaps-elevation-cursor {
+    opacity: .5;
+}
+
+.sharemaps-elevation-area {
+    fill: #2a78d6;
+    opacity: .12;
+}
+
+.sharemaps-elevation-line {
+    fill: none;
+    stroke: #2a78d6;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.sharemaps-elevation-dot {
+    fill: #2a78d6;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.sharemaps-elevation-tooltip {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: .8rem;
+    font-weight: 600;
+    pointer-events: none;
+}
