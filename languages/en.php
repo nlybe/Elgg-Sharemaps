@@ -178,4 +178,10 @@ return [
     'sharemaps:thumbnail:activity:car-riding' => 'Car',
     'sharemaps:settings:thumbnail_apply_all' => 'Route shape thumbnail for all maps?',
     'sharemaps:settings:thumbnail_apply_all:help' => 'Show the shape of the route also for maps uploaded before this feature. Maps whose owner has chosen a thumbnail are not affected.',
+
+    // photos on maps, provided by other plugins
+    'sharemaps:photos:edit' => 'Edit photo positions',
+    'sharemaps:photos:edit:done' => 'Done',
+    'sharemaps:photos:remove' => 'Remove from map',
+    'sharemaps:photos:unplaced' => 'Photos without a position. Click a photo and then click on the map to place it.',
 ];

@@ -1,7 +1,8 @@
-define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers', 'sharemaps/elevation'], function ($, elgg, sm_settings) {
+define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers', 'sharemaps/elevation', 'sharemaps/photos'], function ($, elgg, sm_settings) {
 
     var markers = require('sharemaps/markers');
     var elevation = require('sharemaps/elevation');
+    var photos = require('sharemaps/photos');
 
     // require('sm_leaflet_js');
     // require('sm_leaflet_gpx');
@@ -132,6 +133,8 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
                 }
             }
         }).addTo(map);
+
+        photos.add(map, $("#mphotos").data("mphotos"));
                     
     });
     

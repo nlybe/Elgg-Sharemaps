@@ -19,8 +19,8 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers', 's
     var DEFAULT_ICON = 'map-marker-alt';
     var DEFAULT_COLOR = 'blue';
 
-    // Stacking order: route lines (overlayPane, 400), route markers, drawn shapes,
-    // drawn markers (markerPane, 600)
+    // Stacking order: route lines (overlayPane, 400), photos (sharemaps/photos, 420),
+    // route markers (450), drawn shapes (490), drawn markers (markerPane, 600)
     var ROUTE_PANE = 'sharemaps-route';
     var SHAPES_PANE = 'sharemaps-shapes';
 

@@ -203,3 +203,60 @@
 	width: 32rem;
 	max-width: 80vw;
 }
+
+/* Leaflet only lifts the max-width of images of its own panes, and the theme limits images to the width of the parent */
+.leaflet-container img.sharemaps-photo-marker {
+	max-width: none !important;
+	max-height: none !important;
+}
+
+.sharemaps-photo-marker {
+	object-fit: cover;
+	border: 2px solid #fff;
+	border-radius: 6px;
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.sharemaps-photos-toggle {
+	padding: 0.3rem 0.6rem;
+	background: #fff;
+	border: 2px solid rgba(0, 0, 0, 0.2);
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.sharemaps-photos-toggle.active {
+	background: #4690d6;
+	border-color: #4690d6;
+	color: #fff;
+}
+
+.sharemaps-photos-unplaced {
+	margin-top: 0.5rem;
+}
+
+img.sharemaps-photo-unplaced {
+	width: 56px;
+	height: 56px;
+	margin: 0 0.4rem 0.4rem 0;
+	object-fit: cover;
+	border: 3px solid transparent;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+img.sharemaps-photo-unplaced.selected {
+	border-color: #4690d6;
+}
+
+.sharemaps-placing {
+	cursor: crosshair;
+}
+
+.sharemaps-photo-edit {
+	text-align: center;
+}
+
+.sharemaps-photo-edit .elgg-button {
+	margin-top: 0.4rem;
+}

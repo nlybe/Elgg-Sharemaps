@@ -11,6 +11,7 @@
 - The thumbnail of a map in lists can be the shape of its route (default for new maps), an activity icon (motorcycle, hiking, running, cycling and others) on a colored tile, or the profile picture of its owner
 - Maps uploaded with previous versions keep the profile picture, unless the new plugin setting applies the route shape to all maps
 - A progress icon is shown while a map file is being uploaded, and an error message if the upload fails. The upload time limit is raised from 30 seconds to 5 minutes
+- Integration with [egallery](https://github.com/nlybe/egallery) plugin in order to optionally show photos on the map
 
 
 ## 5.17

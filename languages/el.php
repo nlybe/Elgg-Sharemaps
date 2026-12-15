@@ -178,4 +178,10 @@ return [
     'sharemaps:thumbnail:activity:car-riding' => 'Αυτοκίνητο',
     'sharemaps:settings:thumbnail_apply_all' => 'Μικρογραφία με το σχήμα της διαδρομής σε όλους τους χάρτες;',
     'sharemaps:settings:thumbnail_apply_all:help' => 'Εμφάνιση του σχήματος της διαδρομής και στους χάρτες που ανέβηκαν πριν από αυτή τη λειτουργία. Δεν επηρεάζονται οι χάρτες των οποίων ο κάτοχος έχει επιλέξει μικρογραφία.',
+
+    // photos on maps, provided by other plugins
+    'sharemaps:photos:edit' => 'Αλλαγή θέσης φωτογραφιών',
+    'sharemaps:photos:edit:done' => 'Τέλος',
+    'sharemaps:photos:remove' => 'Αφαίρεση από τον χάρτη',
+    'sharemaps:photos:unplaced' => 'Φωτογραφίες χωρίς θέση. Πατήστε μια φωτογραφία και μετά πατήστε στον χάρτη για να την τοποθετήσετε.',
 ];

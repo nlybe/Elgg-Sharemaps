@@ -24,6 +24,12 @@ echo elgg_format_element('div', ['id' => 'mobjects', 'data-mobjects' => $entity-
 
 echo elgg_format_element('div', ['id' => 'mroutemarkers', 'data-mroutemarkers' => $entity->route_markers, 'style' => 'display:none;'], "");
 
+// other plugins may add located photos: lat, long, title, caption, url, thumb, preview
+$photos = elgg_trigger_event_results('map_photos', 'sharemaps', ['entity' => $entity], []);
+if ($photos) {
+	echo elgg_format_element('div', ['id' => 'mphotos', 'data-mphotos' => json_encode(array_values($photos)), 'style' => 'display:none;'], "");
+}
+
 if (SharemapsOptions::isElevationProfileEnabled()) {
 	echo elgg_format_element('div', ['id' => 'sharemaps-elevation', 'class' => 'sharemaps-elevation', 'style' => 'display:none;'],
 		elgg_format_element('h3', [], elgg_echo('sharemaps:elevation:title')) .
