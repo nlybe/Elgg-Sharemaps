@@ -19,6 +19,9 @@
     "require": {
         "composer/installers": ">=1.0.8"
     },
+    "suggest": {
+        "nlybe/egallery": "Shows the photos of a map's gallery on the map"
+    },
     "extra": {
         "installer-name": "sharemaps"
     },

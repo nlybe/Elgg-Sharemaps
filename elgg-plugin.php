@@ -12,7 +12,12 @@ return [
     'plugin' => [
         'name' => 'ShareMaps',
 		'version' => '5.18',
-		'dependencies' => [],
+		'dependencies' => [
+			// optional, adds the photos of a map's gallery on the map
+			'egallery' => [
+				'must_be_active' => false,
+			],
+		],
 	],
 	'bootstrap' => Bootstrap::class,
 	'entities' => [
