@@ -79,7 +79,7 @@ class Bootstrap extends DefaultPluginBootstrap {
 			// Google API library
 			$google_maps_api_key = SharemapsOptions::getGoogleAPIKey();
 			elgg_define_js('google_maps_api', [
-				'src' => "//maps.googleapis.com/maps/api/js?loading=async&libraries=places&key={$google_maps_api_key}",
+				'src' => "//maps.googleapis.com/maps/api/js?libraries=places&key={$google_maps_api_key}",
 				'exports' => 'google_maps_api',
 			]);
 			
