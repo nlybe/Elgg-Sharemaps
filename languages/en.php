@@ -26,6 +26,7 @@ return [
     'sharemaps:numbertodisplay' => 'Number of maps to display',
 	
     // form
+    'sharemaps:add:continue' => "Create and edit map",
     'sharemaps:add:requiredfields' => "Fields with an asterisk (*) are required",
     'sharemaps:add:title:help' => "Set the title of the map",
     'sharemaps:add:description:help' => "Enter a description for the map",
@@ -38,6 +39,7 @@ return [
     // status messages
     'sharemaps:save:success' => "Your map was successfully saved",
     'sharemaps:upload:success' => "The uploaded file was successfully load on map",
+    'sharemaps:upload:progress' => 'Uploading file, please wait...',
 
     // errror messages
     'sharemaps:none' => "No maps",
@@ -72,6 +74,39 @@ return [
     'sharemaps:settings:map_location:help' => 'Select where to display the map regarding the description of post. Default value is "before".',
     'sharemaps:settings:leafletjs_toolbox_enabled' => 'Enable LeafletJS toolbox? (beta)', 
     'sharemaps:settings:leafletjs_toolbox_enabled:help' => 'Enable this if want to eneble the LeafletJS toolbox when edit a map. When changing this, you should invalidate the cache in order to  take effect. This is a beta feature.',
+
+    'sharemaps:settings:owner_map_enabled' => 'Enable the page with all maps of a user?',
+    'sharemaps:settings:owner_map_enabled:help' => 'Show all maps of a user on one map, with a checkbox list. A button for it is added to the list of the user\'s maps.',
+
+    'sharemaps:settings:map_collections_enabled' => 'Enable map collections?',
+    'sharemaps:settings:map_collections_enabled:help' => 'Users can group some of their maps into a collection, which shows them together on one map. Disabling it hides the existing collections, without deleting them.',
+
+    'sharemaps:settings:elevation_profile_enabled' => 'Enable the elevation profile?',
+    'sharemaps:settings:elevation_profile_enabled:help' => 'Show a diagram of the elevation along the route below the map, if its GPX or KML file has elevation data.',
+
+    // map collections
+    'collection:object:sharemaps-group' => 'Map collections',
+    'collection:object:sharemaps-group:all' => 'All map collections',
+    'collection:object:sharemaps-group:owner' => '%s\'s map collections',
+    'item:object:sharemaps-group' => 'Map collections',
+    'add:object:sharemaps-group' => 'Create collection',
+    'edit:object:sharemaps-group' => 'Edit collection',
+    'sharemaps:group:maps' => 'Maps',
+    'sharemaps:group:maps:help' => 'Select the maps which are shown together in this collection. Visitors see only the maps they are allowed to view.',
+    'sharemaps:group:none' => 'No map collections',
+    'sharemaps:group:save:success' => 'The collection was saved',
+    'sharemaps:group:save:failed' => 'The collection could not be saved',
+    'sharemaps:group:save:missing_title' => 'Title is missing. The collection cannot be saved.',
+
+    // all maps of a user on one map
+    'collection:object:sharemaps:owner_map' => '%s\'s maps on one map',
+    'sharemaps:owner_map' => 'Show all on one map',
+    'sharemaps:multi_map:all' => 'Select all',
+    'sharemaps:multi_map:none' => 'Select none',
+    'sharemaps:multi_map:failed' => 'These maps could not be displayed:',
+
+    // elevation profile
+    'sharemaps:elevation:title' => 'Elevation profile',
 
     // gpx statistics
     'sharemaps:gpx:distance' => 'Distance',
@@ -126,5 +161,27 @@ return [
     'sharemaps:marker:color:gray' => 'Gray',
     'sharemaps:marker:color:black' => 'Black',
 
-];
+    // thumbnails
+    'sharemaps:thumbnail' => 'Thumbnail',
+    'sharemaps:thumbnail:help' => 'The picture of the map in lists',
+    'sharemaps:thumbnail:route' => 'Shape of the route',
+    'sharemaps:thumbnail:icon' => 'Icon',
+    'sharemaps:thumbnail:avatar' => 'Profile picture',
+    'sharemaps:thumbnail:activity:motorcycle' => 'Motorcycle',
+    'sharemaps:thumbnail:activity:hiking' => 'Hiking',
+    'sharemaps:thumbnail:activity:running' => 'Running',
+    'sharemaps:thumbnail:activity:cycling' => 'Cycling',
+    'sharemaps:thumbnail:activity:road-cycling' => 'Road cycling',
+    'sharemaps:thumbnail:activity:mountain-biking' => 'Mountain biking',
+    'sharemaps:thumbnail:activity:gravel-riding' => 'Gravel riding',
+    'sharemaps:thumbnail:activity:enduro-biking' => 'Enduro biking',
+    'sharemaps:thumbnail:activity:car-riding' => 'Car',
+    'sharemaps:settings:thumbnail_apply_all' => 'Route shape thumbnail for all maps?',
+    'sharemaps:settings:thumbnail_apply_all:help' => 'Show the shape of the route also for maps uploaded before this feature. Maps whose owner has chosen a thumbnail are not affected.',
 
+    // photos on maps, provided by other plugins
+    'sharemaps:photos:edit' => 'Edit photo positions',
+    'sharemaps:photos:edit:done' => 'Done',
+    'sharemaps:photos:remove' => 'Remove from map',
+    'sharemaps:photos:unplaced' => 'Photos without a position. Click a photo and then click on the map to place it.',
+];

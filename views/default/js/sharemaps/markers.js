@@ -19,8 +19,8 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers', 's
     var DEFAULT_ICON = 'map-marker-alt';
     var DEFAULT_COLOR = 'blue';
 
-    // Stacking order: route lines (overlayPane, 400), route markers, drawn shapes,
-    // drawn markers (markerPane, 600)
+    // Stacking order: route lines (overlayPane, 400), photos (sharemaps/photos, 420),
+    // route markers (450), drawn shapes (490), drawn markers (markerPane, 600)
     var ROUTE_PANE = 'sharemaps-route';
     var SHAPES_PANE = 'sharemaps-shapes';
 
@@ -47,7 +47,12 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers', 's
         return $select.val(selected);
     }
 
-    return {
+    // identifies a point of the route file by its position
+    function pointKey(latlng) {
+        return latlng.lat.toFixed(6) + ',' + latlng.lng.toFixed(6);
+    }
+
+    var api = {
         /**
          * Name of the pane of the drawn shapes
          */
@@ -128,6 +133,76 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers', 's
         },
 
         /**
+         * Label, icon and color of the points of the route file (GPX waypoints and KML points),
+         * as changed by the user. The file itself is not modified
+         *
+         * @param {Object}   saved    changes per point, as stored on the map
+         * @param {Function} onChange given in the editor only, receives all the changes as JSON
+         *
+         * @returns {Function} applies the changes to a marker and sets its popup
+         */
+        routePoints: function (saved, onChange) {
+            var points = $.extend({}, saved);
+
+            return function (marker, name, description) {
+                var key = pointKey(marker.getLatLng());
+                var values = points[key] || {};
+                // the file is not trusted, so only the text of its name and description is used
+                var content = L.safePopupContent('b', name, description);
+                var title = content.firstChild;
+                var original = title.textContent;
+
+                var setLabel = function (label) {
+                    title.textContent = label || original;
+                    marker.options.title = title.textContent;
+                    if (marker.getElement()) {
+                        marker.getElement().title = title.textContent;
+                    }
+                };
+                var setPopup = function (element) {
+                    if (marker.getPopup()) {
+                        marker.setPopupContent(element);
+                    }
+                    else {
+                        marker.bindPopup(element);
+                    }
+                };
+
+                setLabel(values.popupContent);
+                if (values.markerIcon || values.markerColor) {
+                    marker.setIcon(api.iconFor(values));
+                }
+
+                if (!onChange) {
+                    if (title.textContent || content.lastChild.textContent) {
+                        setPopup(content);
+                    }
+                    return;
+                }
+
+                var form = api.createForm(marker, $.extend({}, values, {popupContent: title.textContent}));
+                $(form.element).on('input change', function () {
+                    var chosen = form.getProperties();
+                    var label = chosen.popupContent.trim();
+                    chosen.popupContent = label === original ? '' : label;
+                    setLabel(chosen.popupContent);
+
+                    if (!chosen.popupContent && chosen.markerIcon === DEFAULT_ICON && chosen.markerColor === DEFAULT_COLOR) {
+                        delete points[key];
+                    }
+                    else {
+                        points[key] = chosen;
+                    }
+                    onChange(JSON.stringify(points));
+                });
+
+                // the description of the file stays below the inputs
+                content.replaceChild(form.element, title);
+                setPopup(content);
+            };
+        },
+
+        /**
          * marker_options for L.GPX
          */
         gpxOptions: function () {
@@ -147,12 +222,18 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers', 's
 
         /**
          * Replace the icons of all point markers of a loaded KML layer
+         *
+         * @param {L.KML}    layer
+         * @param {Function} stylePoint see routePoints
          */
-        styleKml: function (layer) {
+        styleKml: function (layer, stylePoint) {
             var icon = createIcon(DEFAULT_ICON, DEFAULT_COLOR);
             (function restyle(item) {
                 if (item instanceof L.KMLMarker) {
                     item.setIcon(icon);
+                    if (item.placemark) {
+                        stylePoint(item, item.placemark.name, item.placemark.description);
+                    }
                 }
                 else if (item.eachLayer) {
                     item.eachLayer(restyle);
@@ -160,4 +241,6 @@ define(['jquery', 'elgg/i18n', 'sm_leaflet_js', 'sm_leaflet_awesome_markers', 's
             })(layer);
         }
     };
+
+    return api;
 });

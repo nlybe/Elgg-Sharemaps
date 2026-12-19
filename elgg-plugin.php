@@ -11,8 +11,13 @@ require_once(dirname(__FILE__) . "/lib/events.php");
 return [
     'plugin' => [
         'name' => 'ShareMaps',
-		'version' => '5.17',
-		'dependencies' => [],
+		'version' => '5.18',
+		'dependencies' => [
+			// optional, adds the photos of a map's gallery on the map
+			'egallery' => [
+				'must_be_active' => false,
+			],
+		],
 	],
 	'bootstrap' => Bootstrap::class,
 	'entities' => [
@@ -26,6 +31,16 @@ return [
 				'likable' => true,
 			],
         ],
+		[
+			'type' => 'object',
+			'subtype' => 'sharemaps-group',
+			'class' => '\ElggMapGroup',
+			'capabilities' => [
+				'commentable' => false,
+				'searchable' => true,
+				'likable' => true,
+			],
+		],
     ],
 	'settings' => [
 		'google_maps_api' => 'no',
@@ -34,11 +49,16 @@ return [
 		'leaflet_draw_version' => '1.0.4',
 		'map_location' => 'before',
 		'leafletjs_toolbox_enable' => 'no',
+		'owner_map_enabled' => 'no',
+		'map_collections_enabled' => 'no',
+		'elevation_profile_enabled' => 'no',
+		'thumbnail_apply_all' => 'no',
     ],
     'actions' => [
 		'sharemaps/save' => [],
 		'sharemaps/upload' => [],
 		'sharemaps/stats' => [],
+		'sharemaps-group/save' => [],
     ],
 	'routes' => [
         'default:object:sharemaps' => [
@@ -52,6 +72,10 @@ return [
         'collection:object:sharemaps:owner' => [
 			'path' => '/maps/owner/{username?}',
 			'resource' => 'sharemaps/owner',
+		],
+		'collection:object:sharemaps:owner_map' => [
+			'path' => '/maps/map/{username}',
+			'resource' => 'sharemaps/owner_map',
 		],
 		'collection:object:sharemaps:friends' => [
 			'path' => '/maps/friends/{username}',
@@ -79,9 +103,42 @@ return [
 			'path' => '/maps/view/{guid}/{title?}',
 			'resource' => 'sharemaps/view',
 		],
+		'collection:object:sharemaps-group:all' => [
+			'path' => '/maps/collections/all',
+			'resource' => 'sharemaps-group/all',
+		],
+		'collection:object:sharemaps-group:owner' => [
+			'path' => '/maps/collections/owner/{username}',
+			'resource' => 'sharemaps-group/owner',
+		],
+		'add:object:sharemaps-group' => [
+			'path' => '/maps/collections/add/{guid?}',
+			'resource' => 'sharemaps-group/add',
+			'middleware' => [
+				\Elgg\Router\Middleware\Gatekeeper::class,
+			],
+		],
+		'edit:object:sharemaps-group' => [
+			'path' => '/maps/collections/edit/{guid}',
+			'resource' => 'sharemaps-group/edit',
+			'middleware' => [
+				\Elgg\Router\Middleware\Gatekeeper::class,
+			],
+		],
+		'view:object:sharemaps-group' => [
+			'path' => '/maps/collections/view/{guid}/{title?}',
+			'resource' => 'sharemaps-group/view',
+		],
 		'view:object:sharemaps:filepath' => [
 			'path' => '/maps/filepath/{guid}',
 			'resource' => 'sharemaps/filepath',
+		],
+		'download:object:sharemaps' => [
+			'path' => '/maps/download/{guid}',
+			'resource' => 'sharemaps/download',
+			'middleware' => [
+				\Elgg\Router\Middleware\Gatekeeper::class,
+			],
 		],
     ],
 	'events' => [
@@ -89,10 +146,16 @@ return [
 			'menu:owner_block' => [
 				'sharemaps_owner_block_menu' => []
 			],
+			'menu:title' => [
+				'sharemaps_title_menu_lightbox' => [],
+			],
 		],
 		'view_vars' => [
 			'object/elements/imprint' => [
 				'sharemaps_imprint_distance' => [],
+			],
+			'object/elements/summary/icon' => [
+				'sharemaps_thumbnail' => [],
 			],
 		],
 	],

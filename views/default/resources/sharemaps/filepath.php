@@ -14,21 +14,26 @@ if (!$entity->exists()) {
 	throw new \Elgg\Exceptions\Http\EntityNotFoundException();
 }
 
-$mime = $entity->getMimeType();
-if (!$mime) {
-	$mime = "application/octet-stream";
+$path = $entity->getFilenameOnFilestore();
+$mime = $entity->getMimeType() ?: 'application/octet-stream';
+
+$name = trim(preg_replace('#[\x00-\x1F\x7F"\\\\/]+#', ' ', (string) $entity->originalfilename)) ?: "map-{$guid}";
+// for clients which do not support the UTF-8 name
+$ascii_name = preg_match('/^[\x20-\x7E]+$/', $name) ? $name : "map-{$guid}";
+
+header('Pragma: public');
+header('Cache-Control: private');
+header('X-Content-Type-Options: nosniff');
+header("Content-Type: {$mime}");
+header("Content-Disposition: attachment; filename=\"{$ascii_name}\"; filename*=UTF-8''" . rawurlencode($name));
+$size = filesize($path);
+if ($size !== false) {
+	header("Content-Length: {$size}");
 }
 
-$filename = $entity->originalfilename;
-
-// fix for IE https issue
-header("Pragma: public");
-
-header("Content-type: $mime");
-header("Content-Disposition: attachment; filename=\"$filename\"");
-
-ob_clean();
-flush();
-readfile($entity->getFilenameOnFilestore());
+while (ob_get_level() > 0) {
+	ob_end_clean();
+}
+readfile($path);
 
 exit;

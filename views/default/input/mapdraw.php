@@ -28,12 +28,20 @@ if (!$entity instanceof ElggMap) {
 }
 echo elgg_view_field($file_input_options);
 
+// shown by leaflet_edit.js while a file is being uploaded
+echo elgg_format_element('div', [
+    'id' => 'sharemaps-upload-progress',
+    'role' => 'status',
+    'style' => 'display:none;',
+    'data-error' => elgg_echo('sharemaps:file:uploadfailed'),
+], elgg_view_icon('spinner', ['class' => 'fa-spin']) . ' ' . elgg_echo('sharemaps:upload:progress'));
+
 $map_height = SharemapsOptions::getMapHeight();
 echo elgg_format_element('div', ['id' => 'mapid', 'style' => "height: {$map_height}px;"], '');
 
    
 if ($entity instanceof ElggMap) {
-    $map_url = elgg_normalize_url('maps/filepath/'.$entity->guid.'?t='.time());
+    $map_url = elgg_generate_url('view:object:sharemaps:filepath', ['guid' => $entity->guid]) . '?t=' . (int) $entity->time_updated;
     $map_objects = $entity->map_objects;
 
     echo elgg_format_element('div', ['id' => 'murl', 'data-murl' => $map_url, 'style' => 'display:none;'], "");
@@ -45,4 +53,11 @@ echo elgg_view_field([
     'id' => 'map_objects',
     'name' => 'map_objects',
     'value' => $map_objects?$map_objects:'',
+]);
+
+echo elgg_view_field([
+    '#type' => 'hidden',
+    'id' => 'route_markers',
+    'name' => 'route_markers',
+    'value' => $entity instanceof ElggMap ? (string) $entity->route_markers : '',
 ]);

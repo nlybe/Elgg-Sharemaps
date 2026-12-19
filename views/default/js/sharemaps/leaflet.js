@@ -1,6 +1,8 @@
-define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers'], function ($, elgg, sm_settings) {
+define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx', 'sm_leaflet_kml', 'sm_leaflet_fullscreen', 'sm_leaflet_autocomplete', 'sm_leaflet_googlemutant', 'sharemaps/markers', 'sharemaps/elevation', 'sharemaps/photos'], function ($, elgg, sm_settings) {
 
     var markers = require('sharemaps/markers');
+    var elevation = require('sharemaps/elevation');
+    var photos = require('sharemaps/photos');
 
     // require('sm_leaflet_js');
     // require('sm_leaflet_gpx');
@@ -90,6 +92,8 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
         var map_url = $("#murl").data("murl");  // get the map URL
         var map_type = $("#mtype").data("mtype");   // get the map file type
 
+        var stylePoint = markers.routePoints($("#mroutemarkers").data("mroutemarkers"));
+
         if (map_type == 'gpx') {
             new L.GPX(map_url, {
                 async: true,
@@ -97,18 +101,20 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
             }).on('addpoint', function(e) {
                 markers.toRoutePane(e.point, e.point_type);
                 if (e.point_type === 'waypoint') {
-                    e.point.setPopupContent(L.safePopupContent('b', $(e.element).children('name').text(), $(e.element).children('desc').text()));
+                    stylePoint(e.point, $(e.element).children('name').text(), $(e.element).children('desc').text());
                 }
             }).on('loaded', function(e) {
                 map.fitBounds(e.target.getBounds());
+                elevation.show(map, e.element, map_type);
             }).addTo(map);
         }
         else if (map_type == 'kml') {
             fobject = new L.KML(map_url, {
                 async: true
             }).on('loaded', function (e) {
-                markers.styleKml(e.target);
+                markers.styleKml(e.target, stylePoint);
                 map.fitBounds(e.target.getBounds());
+                elevation.show(map, e.xml, map_type);
             })
             .addTo(map);
         }
@@ -127,6 +133,8 @@ define(['jquery', 'elgg', 'sharemaps/settings', 'sm_leaflet_js', 'sm_leaflet_gpx
                 }
             }
         }).addTo(map);
+
+        photos.add(map, $("#mphotos").data("mphotos"));
                     
     });
     

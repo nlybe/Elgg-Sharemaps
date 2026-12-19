@@ -130,6 +130,42 @@ class SharemapsOptions {
     } 
 
     /**
+     * Check if the page with all maps of a user on one map is enabled
+     * 
+     * @return boolean
+     */
+    Public Static function isOwnerMapEnabled() {
+        return elgg_get_plugin_setting('owner_map_enabled', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
+     * Check if map collections are enabled
+     * 
+     * @return boolean
+     */
+    Public Static function isMapCollectionsEnabled() {
+        return elgg_get_plugin_setting('map_collections_enabled', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
+     * Check if the elevation profile of routes is enabled
+     * 
+     * @return boolean
+     */
+    Public Static function isElevationProfileEnabled() {
+        return elgg_get_plugin_setting('elevation_profile_enabled', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
+     * Check if maps without an own thumbnail choice show the shape of their route
+     * 
+     * @return boolean
+     */
+    Public Static function isRouteThumbnailForAll() {
+        return elgg_get_plugin_setting('thumbnail_apply_all', self::PLUGIN_ID) === self::SM_YES;
+    }
+
+    /**
      * Prepare the upload/edit form variables
      *
      * @param SharemapsPluginMap $sharemaps
@@ -146,6 +182,9 @@ class SharemapsOptions {
             'tags' => '',
             'container_guid' => elgg_get_page_owner_guid(),
             'comments_on' => '',
+            'thumbnail_type' => $sharemaps ? Thumbnail::getType($sharemaps) : Thumbnail::TYPE_ROUTE,
+            'thumbnail_icon' => Thumbnail::DEFAULT_ICON,
+            'thumbnail_color' => Thumbnail::DEFAULT_COLOR,
             'guid' => null,
             'entity' => $sharemaps,
         );

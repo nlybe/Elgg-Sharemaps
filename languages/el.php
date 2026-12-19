@@ -26,6 +26,7 @@ return [
     'sharemaps:numbertodisplay' => 'Αριθμός χαρτών για εμφάνιση',
 	
     // form
+    'sharemaps:add:continue' => "Δημιουργία και επεξεργασία χάρτη",
     'sharemaps:add:requiredfields' => "Τα πεδία με αστερίσκο (*) είναι υποχρεωτικά",
     'sharemaps:add:title:help' => "Εισάγετε τίτλο του χάρτη",
     'sharemaps:add:description:help' => "Εισάγετε περιγραφή του χάρτη",
@@ -38,6 +39,7 @@ return [
     // status messages
     'sharemaps:save:success' => "Ο χάρτης σας αποθηκεύτηκε επιτυχώς",
     'sharemaps:upload:success' => "Το αρχείο φορτώθηκε επιτυχώς στο χάρτη",
+    'sharemaps:upload:progress' => 'Το αρχείο ανεβαίνει, παρακαλώ περιμένετε...',
 
     // errror messages
     'sharemaps:none' => "Δεν βρέθηκαν χάρτες",
@@ -72,6 +74,39 @@ return [
     'sharemaps:settings:map_location:help' => 'Select where to display the map regarding the description of post. Default value is "before".',
     'sharemaps:settings:leafletjs_toolbox_enabled' => 'Enable LeafletJS toolbox? (beta)', 
     'sharemaps:settings:leafletjs_toolbox_enabled:help' => 'Enable this if want to eneble the LeafletJS toolbox when edit a map. When changing this, you should invalidate the cache in order to  take effect. This is a beta feature.',
+
+    'sharemaps:settings:owner_map_enabled' => 'Ενεργοποίηση σελίδας με όλους τους χάρτες ενός χρήστη;',
+    'sharemaps:settings:owner_map_enabled:help' => 'Εμφάνιση όλων των χαρτών ενός χρήστη σε έναν χάρτη, με λίστα επιλογής. Προστίθεται σχετικό κουμπί στη λίστα των χαρτών του χρήστη.',
+
+    'sharemaps:settings:map_collections_enabled' => 'Ενεργοποίηση συλλογών χαρτών;',
+    'sharemaps:settings:map_collections_enabled:help' => 'Οι χρήστες μπορούν να ομαδοποιούν χάρτες τους σε μια συλλογή, η οποία τους εμφανίζει μαζί σε έναν χάρτη. Με την απενεργοποίηση οι υπάρχουσες συλλογές αποκρύπτονται, χωρίς να διαγράφονται.',
+
+    'sharemaps:settings:elevation_profile_enabled' => 'Ενεργοποίηση υψομετρικού προφίλ;',
+    'sharemaps:settings:elevation_profile_enabled:help' => 'Εμφάνιση διαγράμματος του υψομέτρου κατά μήκος της διαδρομής κάτω από τον χάρτη, εφόσον το αρχείο GPX ή KML περιέχει δεδομένα υψομέτρου.',
+
+    // map collections
+    'collection:object:sharemaps-group' => 'Συλλογές χαρτών',
+    'collection:object:sharemaps-group:all' => 'Όλες οι συλλογές χαρτών',
+    'collection:object:sharemaps-group:owner' => 'Συλλογές χαρτών του χρήστη %s',
+    'item:object:sharemaps-group' => 'Συλλογές χαρτών',
+    'add:object:sharemaps-group' => 'Δημιουργία συλλογής',
+    'edit:object:sharemaps-group' => 'Επεξεργασία συλλογής',
+    'sharemaps:group:maps' => 'Χάρτες',
+    'sharemaps:group:maps:help' => 'Επιλέξτε τους χάρτες που θα εμφανίζονται μαζί σε αυτή τη συλλογή. Οι επισκέπτες βλέπουν μόνο τους χάρτες που έχουν δικαίωμα να δουν.',
+    'sharemaps:group:none' => 'Δεν υπάρχουν συλλογές χαρτών',
+    'sharemaps:group:save:success' => 'Η συλλογή αποθηκεύτηκε',
+    'sharemaps:group:save:failed' => 'Δεν ήταν δυνατή η αποθήκευση της συλλογής',
+    'sharemaps:group:save:missing_title' => 'Λείπει ο τίτλος. Η συλλογή δεν μπορεί να αποθηκευτεί.',
+
+    // all maps of a user on one map
+    'collection:object:sharemaps:owner_map' => 'Όλοι οι χάρτες του χρήστη %s',
+    'sharemaps:owner_map' => 'Όλοι σε έναν χάρτη',
+    'sharemaps:multi_map:all' => 'Επιλογή όλων',
+    'sharemaps:multi_map:none' => 'Αποεπιλογή όλων',
+    'sharemaps:multi_map:failed' => 'Δεν ήταν δυνατή η εμφάνιση των χαρτών:',
+
+    // elevation profile
+    'sharemaps:elevation:title' => 'Υψομετρικό προφίλ',
 
     // gpx statistics
     'sharemaps:gpx:distance' => 'Απόσταση',
@@ -126,5 +161,27 @@ return [
     'sharemaps:marker:color:gray' => 'Γκρι',
     'sharemaps:marker:color:black' => 'Μαύρο',
 
-];
+    // thumbnails
+    'sharemaps:thumbnail' => 'Μικρογραφία',
+    'sharemaps:thumbnail:help' => 'Η εικόνα του χάρτη στις λίστες',
+    'sharemaps:thumbnail:route' => 'Σχήμα της διαδρομής',
+    'sharemaps:thumbnail:icon' => 'Εικονίδιο',
+    'sharemaps:thumbnail:avatar' => 'Φωτογραφία προφίλ',
+    'sharemaps:thumbnail:activity:motorcycle' => 'Μοτοσυκλέτα',
+    'sharemaps:thumbnail:activity:hiking' => 'Πεζοπορία',
+    'sharemaps:thumbnail:activity:running' => 'Τρέξιμο',
+    'sharemaps:thumbnail:activity:cycling' => 'Ποδηλασία',
+    'sharemaps:thumbnail:activity:road-cycling' => 'Ποδηλασία δρόμου',
+    'sharemaps:thumbnail:activity:mountain-biking' => 'Ορεινή ποδηλασία',
+    'sharemaps:thumbnail:activity:gravel-riding' => 'Ποδηλασία gravel',
+    'sharemaps:thumbnail:activity:enduro-biking' => 'Ποδηλασία enduro',
+    'sharemaps:thumbnail:activity:car-riding' => 'Αυτοκίνητο',
+    'sharemaps:settings:thumbnail_apply_all' => 'Μικρογραφία με το σχήμα της διαδρομής σε όλους τους χάρτες;',
+    'sharemaps:settings:thumbnail_apply_all:help' => 'Εμφάνιση του σχήματος της διαδρομής και στους χάρτες που ανέβηκαν πριν από αυτή τη λειτουργία. Δεν επηρεάζονται οι χάρτες των οποίων ο κάτοχος έχει επιλέξει μικρογραφία.',
 
+    // photos on maps, provided by other plugins
+    'sharemaps:photos:edit' => 'Αλλαγή θέσης φωτογραφιών',
+    'sharemaps:photos:edit:done' => 'Τέλος',
+    'sharemaps:photos:remove' => 'Αφαίρεση από τον χάρτη',
+    'sharemaps:photos:unplaced' => 'Φωτογραφίες χωρίς θέση. Πατήστε μια φωτογραφία και μετά πατήστε στον χάρτη για να την τοποθετήσετε.',
+];

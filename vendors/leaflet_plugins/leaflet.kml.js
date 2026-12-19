@@ -88,7 +88,7 @@ L.KML = L.FeatureGroup.extend({
 			this.addLayer(layers[i]);
 		}
 		this.latLngs = L.KML.getLatLngs(xml);
-		this.fire('loaded');
+		this.fire('loaded', {xml: xml});
 	},
 
 	latLngs: []
@@ -333,6 +333,9 @@ L.Util.extend(L.KML, {
 				layer.bindPopup(L.safePopupContent('h2', name, descr));
 			});
 		}
+
+		// lets the label of a point be edited
+		layer.placemark = {name: name, description: descr};
 
 		return layer;
 	},

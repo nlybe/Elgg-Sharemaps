@@ -10,7 +10,7 @@ elgg_entity_gatekeeper($guid, 'object', ElggMap::SUBTYPE);
 
 $entity = get_entity($guid);
 
-elgg_push_breadcrumb(elgg_echo('sharemaps'), 'maps');
+elgg_push_breadcrumb(elgg_echo('sharemaps'), elgg_generate_url('default:object:sharemaps'));
 elgg_push_entity_breadcrumbs($entity, true);
 
 $title = $entity->getDisplayName();
@@ -24,7 +24,7 @@ if (elgg_is_logged_in()) {
 	elgg_register_menu_item('title', [
 		'name' => 'download',
 		'text' => elgg_echo('download'),
-		'href' => $entity->getDownloadURL(),
+		'href' => elgg_generate_url('download:object:sharemaps', ['guid' => $entity->guid]),
 		'icon' => 'download',
 		'link_class' => 'elgg-button elgg-button-action',
 	]);
