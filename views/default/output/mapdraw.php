@@ -13,7 +13,7 @@ elgg_load_external_file('css', 'sharemaps_leaflet_awesome_markers_css');
 elgg_require_js('sharemaps/leaflet');
 
 $entity = $vars['entity'];    
-$map_url = elgg_normalize_url('maps/filepath/'.$entity->guid.'?t='.time());
+$map_url = elgg_generate_url('view:object:sharemaps:filepath', ['guid' => $entity->guid]) . '?t=' . (int) $entity->time_updated;
 
 $map_height = SharemapsOptions::getMapHeight();
 echo elgg_format_element('div', ['id' => 'mapid', 'style' => "height: {$map_height}px;"], '');

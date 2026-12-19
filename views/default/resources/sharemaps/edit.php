@@ -17,7 +17,7 @@ if (!$entity->canEdit()) {
 
 $title = elgg_echo('edit:object:map');
 
-elgg_push_breadcrumb(elgg_echo('sharemaps'), 'maps');
+elgg_push_breadcrumb(elgg_echo('sharemaps'), elgg_generate_url('default:object:sharemaps'));
 elgg_push_entity_breadcrumbs($entity, true);
 
 $vars = SharemapsOptions::sharemaps_prepare_form_vars($entity);

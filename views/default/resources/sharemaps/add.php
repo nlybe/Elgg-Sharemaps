@@ -30,7 +30,7 @@ if (elgg_is_xhr()) {
 	return;
 }
 
-elgg_push_breadcrumb(elgg_echo('sharemaps'), 'maps');
+elgg_push_breadcrumb(elgg_echo('sharemaps'), elgg_generate_url('default:object:sharemaps'));
 elgg_push_collection_breadcrumbs('object', 'sharemaps', $page_owner);
 elgg_push_breadcrumb($title);
 

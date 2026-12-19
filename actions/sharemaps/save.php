@@ -28,6 +28,11 @@ if (!$title) {
 }
 
 if ($guid == 0) {
+	$container = get_entity($container_guid);
+	if (!$container || !$container->canWriteToContainer(0, 'object', ElggMap::SUBTYPE)) {
+		return elgg_error_response(elgg_echo('sharemaps:save:failed'), REFERRER, ELGG_HTTP_FORBIDDEN);
+	}
+
     $entity = new ElggMap;
     $entity->subtype = ElggMap::SUBTYPE;
 	$entity->container_guid = $container_guid;
@@ -43,6 +48,13 @@ else {
 
 $entity->title = $title;
 $entity->description = $description;
+// drawn shapes are GeoJSON, which the viewer and the GPX export decode
+if ($map_objects !== null && $map_objects !== '') {
+	$decoded = json_decode((string) $map_objects, true);
+	if (!is_array($decoded) || strlen((string) $map_objects) > 2000000) {
+		return elgg_error_response(elgg_echo('sharemaps:save:failed'), REFERRER, ELGG_HTTP_BAD_REQUEST);
+	}
+}
 $entity->map_objects = $map_objects;
 if (is_string($route_markers) && ($route_markers === '' || is_array(json_decode($route_markers, true)))) {
 	$entity->route_markers = $route_markers;

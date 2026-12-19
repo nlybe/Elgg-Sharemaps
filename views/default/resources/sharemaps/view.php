@@ -10,7 +10,7 @@ elgg_entity_gatekeeper($guid, 'object', ElggMap::SUBTYPE);
 
 $entity = get_entity($guid);
 
-elgg_push_breadcrumb(elgg_echo('sharemaps'), 'maps');
+elgg_push_breadcrumb(elgg_echo('sharemaps'), elgg_generate_url('default:object:sharemaps'));
 elgg_push_entity_breadcrumbs($entity, true);
 
 $title = $entity->getDisplayName();
