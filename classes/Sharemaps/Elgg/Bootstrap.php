@@ -31,107 +31,50 @@ class Bootstrap extends DefaultPluginBootstrap {
 	 */
 	protected function initViews() {
 				
-		// register leaflet js files
+		// The third party libraries are not ES modules and expect a global "L", so they are
+		// loaded as ordinary scripts. These run before the ES modules of the plugin, and are
+		// added to a page in the order of registration, so Leaflet must be the first one
 		$leafletjs_v = SharemapsOptions::getLeafletJSVersion();
-		elgg_define_js('sm_leaflet_js', [
-			'src' => "//unpkg.com/leaflet@{$leafletjs_v}/dist/leaflet.js", 
-			'integrity' => "sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ==", 
-			"crossorigin" => "",
-			'exports' => 'sm_leaflet_js',
-		]);
+		elgg_register_external_file('js', 'sm_leaflet_js', "//unpkg.com/leaflet@{$leafletjs_v}/dist/leaflet.js");
 		elgg_register_external_file('css', 'sharemaps_leaflet_css', "//unpkg.com/leaflet@{$leafletjs_v}/dist/leaflet.css");
 
 		// leaflet gpx library
-		elgg_define_js('sm_leaflet_gpx', [
-			'src' => "//cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js", 
-			'deps' => ['sm_leaflet_js'],
-			'exports' => 'sm_leaflet_gpx',
-		]);
+		elgg_register_external_file('js', 'sm_leaflet_gpx', '//cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js');
 
 		// leaflet kml library
-		elgg_define_js('sm_leaflet_kml', [
-			'deps' => ['sm_leaflet_js'],
-			'exports' => 'sm_leaflet_kml',
-		]);
-
-		// leaflet geosearch library
-		elgg_define_js('sm_leaflet_geosearch', [
-			'src' => "//unpkg.com/leaflet-geosearch@3.0.0/dist/geosearch.umd.js", 
-			'deps' => ['sm_leaflet_js'],
-			'exports' => 'sm_leaflet_geosearch',
-		]);
-
-		// leaflet GoogleMutant library
-		elgg_define_js('sm_leaflet_googlemutant', [
-			'src' => "//unpkg.com/leaflet.gridlayer.googlemutant@latest/dist/Leaflet.GoogleMutant.js", 
-			'deps' => ['sm_leaflet_js'],
-			'exports' => 'sm_leaflet_googlemutant',
-		]);
-
-		// Leaflet autocomplete library. Both map scripts load it even when the
-		// Google API is disabled, so it must always wait for Leaflet
-		elgg_define_js('sm_leaflet_autocomplete', [
-			'deps' => ['sm_leaflet_js'],
-			'exports' => 'sm_leaflet_autocomplete',
-		]);
+		elgg_register_external_file('js', 'sm_leaflet_kml', elgg_get_simplecache_url('sm_leaflet_kml.js'));
 
 		if (SharemapsOptions::isGoogleAPIEnabled()) {
 			// Google API library
 			$google_maps_api_key = SharemapsOptions::getGoogleAPIKey();
-			elgg_define_js('google_maps_api', [
-				'src' => "//maps.googleapis.com/maps/api/js?libraries=places&key={$google_maps_api_key}",
-				'exports' => 'google_maps_api',
-			]);
-			
-			// Leaflet autocomplete library
-			elgg_define_js('sm_leaflet_autocomplete', [
-				'deps' => ['sm_leaflet_js', 'google_maps_api'],
-				'exports' => 'sm_leaflet_autocomplete',
-			]);
-			elgg_register_external_file('css', 'sm_leaflet_autocomplete_css', elgg_get_simplecache_url('sm_leaflet_autocomplete.css'));
+			elgg_register_external_file('js', 'google_maps_api', "//maps.googleapis.com/maps/api/js?libraries=places&key={$google_maps_api_key}");
 
 			// leaflet GoogleMutant library / Google layers
-			elgg_define_js('sm_leaflet_googlemutant', [
-				'src' => "//unpkg.com/leaflet.gridlayer.googlemutant@latest/dist/Leaflet.GoogleMutant.js", 
-				'deps' => ['sm_leaflet_js', 'google_maps_api'],
-				'exports' => 'sm_leaflet_googlemutant',
-			]); 
+			elgg_register_external_file('js', 'sm_leaflet_googlemutant', '//unpkg.com/leaflet.gridlayer.googlemutant@latest/dist/Leaflet.GoogleMutant.js');
+
+			// Leaflet autocomplete library
+			elgg_register_external_file('js', 'sm_leaflet_autocomplete', elgg_get_simplecache_url('sm_leaflet_autocomplete.js'));
+			elgg_register_external_file('css', 'sm_leaflet_autocomplete_css', elgg_get_simplecache_url('sm_leaflet_autocomplete.css'));
 		}
 
 		// Leaflet Draw plugin
 		$leaflet_draw_v = SharemapsOptions::getLeafletDrawVersion();
-		elgg_define_js('sm_leaflet_draw', [
-			'deps' => ['sm_leaflet_js'],
-			'src' => "//cdnjs.cloudflare.com/ajax/libs/leaflet.draw/{$leaflet_draw_v}/leaflet.draw-src.js",
-			'exports' => 'sm_leaflet_draw',
-		]);
+		elgg_register_external_file('js', 'sm_leaflet_draw', "//cdnjs.cloudflare.com/ajax/libs/leaflet.draw/{$leaflet_draw_v}/leaflet.draw-src.js");
 		elgg_register_external_file('css', 'sharemaps_leaflet_draw_css', "//cdnjs.cloudflare.com/ajax/libs/leaflet.draw/{$leaflet_draw_v}/leaflet.draw.css");
-		// elgg_require_css("sharemaps_leaflet_draw_css", "//cdnjs.cloudflare.com/ajax/libs/leaflet.draw/{$leaflet_draw_v}/leaflet.draw.css");
 
-		// fullscreen control 
-		elgg_define_js('sm_leaflet_fullscreen', [
-			'deps' => ['sm_leaflet_js'],
-			'src' => "//api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js",
-			'exports' => 'sm_leaflet_fullscreen',
-		]);
-		elgg_register_external_file('css', 'sharemaps_leaflet_fullscreen_css', "//api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css");
+		// fullscreen control
+		elgg_register_external_file('js', 'sm_leaflet_fullscreen', '//api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js');
+		elgg_register_external_file('css', 'sharemaps_leaflet_fullscreen_css', '//api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css');
 
 		// awesome markers, colored markers with Font Awesome icons (Font Awesome is loaded by Elgg)
-		elgg_define_js('sm_leaflet_awesome_markers', [
-			'deps' => ['sm_leaflet_js'],
-			'src' => "//cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.min.js",
-			'exports' => 'sm_leaflet_awesome_markers',
-		]);
-		elgg_register_external_file('css', 'sharemaps_leaflet_awesome_markers_css', "//cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css");
+		elgg_register_external_file('js', 'sm_leaflet_awesome_markers', '//cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.min.js');
+		elgg_register_external_file('css', 'sharemaps_leaflet_awesome_markers_css', '//cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css');
 
 		// dropzone.js library
-		elgg_define_js('sm_dropzone', [
-			'deps' => [],
-			'exports' => 'sm_dropzone',
-		]);
+		elgg_register_external_file('js', 'sm_dropzone', elgg_get_simplecache_url('sm_dropzone.js'));
 
-		// register settings js
-		elgg_register_simplecache_view('sharemaps/settings.js');
+		// register settings module
+		elgg_register_simplecache_view('sharemaps/settings.mjs');
 
 		// Site navigation
 		elgg_register_menu_item('site', [

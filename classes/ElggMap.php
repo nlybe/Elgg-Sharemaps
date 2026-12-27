@@ -39,26 +39,17 @@ class ElggMap extends ElggFile {
         $this->attributes["subtype"] = self::SUBTYPE;
     }
     
-    public function __construct($guid = null) {
-        if ($guid && !is_object($guid)) {
-            $guid = get_entity_as_row($guid);
-        }		
-
-        parent::__construct($guid);
-    }
-
     /**
      * Can a user comment on this sharemap post?
      *
      * @see ElggObject::canComment()
      *
-     * @param int  $user_guid User guid (default is logged in user)
-     * @param bool $default   Default permission
+     * @param int $user_guid User guid (default is logged in user)
      *
      * @return bool
      */
-    public function canComment($user_guid = 0, $default = null): bool {        
-        $result = parent::canComment($user_guid, $default);
+    public function canComment(int $user_guid = 0): bool {
+        $result = parent::canComment($user_guid);
 		if ($result == false) {
 			return $result;
 		}

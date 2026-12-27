@@ -1,5 +1,11 @@
 # Change Log
 
+## 6.19
+
+- Compatible with Elgg 6 (Elgg 5 is not supported anymore, use version 5.18)
+- The JavaScript of the plugin is converted from RequireJS (AMD) modules to ES modules
+- Third party libraries (Leaflet, its plugins and Dropzone) are loaded as ordinary scripts. The integrity check of the Leaflet script is removed
+
 ## 5.18
 
 - Download gives a GPX file which includes the changes made on the map: the new labels and icons of the file points, and the drawn markers, lines and areas. KML and KMZ files are converted to GPX

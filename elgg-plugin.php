@@ -11,7 +11,7 @@ require_once(dirname(__FILE__) . "/lib/events.php");
 return [
     'plugin' => [
         'name' => 'ShareMaps',
-		'version' => '5.18',
+		'version' => '6.19',
 		'dependencies' => [
 			// optional, adds the photos of a map's gallery on the map
 			'egallery' => [

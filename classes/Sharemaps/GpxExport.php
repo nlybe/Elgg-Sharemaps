@@ -15,7 +15,7 @@ class GpxExport {
     const NS = 'http://www.topografix.com/GPX/1/1';
 
     /**
-     * Garmin symbol names of the marker icons of js/sharemaps/markers.js. The default icon has none
+     * Garmin symbol names of the marker icons of sharemaps/markers.mjs. The default icon has none
      */
     const SYMBOLS = [
         'motorcycle' => 'Motorcycle',
@@ -119,7 +119,7 @@ class GpxExport {
         }
 
         foreach ($this->children($this->root, 'wpt') as $wpt) {
-            // the same key as pointKey() of js/sharemaps/markers.js
+            // the same key as pointKey() of sharemaps/markers.mjs
             $key = sprintf('%.6F,%.6F', (float) $wpt->getAttribute('lat'), (float) $wpt->getAttribute('lon'));
             if (!is_array($changes[$key] ?? null)) {
                 continue;

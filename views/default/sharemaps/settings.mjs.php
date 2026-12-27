@@ -14,4 +14,4 @@ $settings = [
 
 ?>
 
-define(<?php echo json_encode($settings); ?>);
+export default <?php echo json_encode($settings); ?>;

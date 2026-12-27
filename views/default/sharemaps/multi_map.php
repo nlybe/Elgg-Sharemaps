@@ -42,7 +42,11 @@ if (!$maps) {
 
 elgg_load_external_file('css', 'sharemaps_leaflet_css');
 elgg_load_external_file('css', 'sharemaps_leaflet_fullscreen_css');
-elgg_require_js('sharemaps/multi_map');
+elgg_load_external_file('js', 'sm_leaflet_js');
+elgg_load_external_file('js', 'sm_leaflet_gpx');
+elgg_load_external_file('js', 'sm_leaflet_kml');
+elgg_load_external_file('js', 'sm_leaflet_fullscreen');
+elgg_import_esm('sharemaps/multi_map');
 
 $map_height = SharemapsOptions::getMapHeight();
 

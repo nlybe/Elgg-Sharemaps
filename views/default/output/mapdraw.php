@@ -10,7 +10,16 @@ elgg_load_external_file('css', 'sharemaps_leaflet_css');
 elgg_load_external_file('css', 'sharemaps_leaflet_fullscreen_css');
 elgg_load_external_file('css', 'sharemaps_leaflet_awesome_markers_css');
 // elgg_require_css("//unpkg.com/leaflet@{$leafletjs_v}/dist/leaflet.css");
-elgg_require_js('sharemaps/leaflet');
+elgg_load_external_file('js', 'sm_leaflet_js');
+elgg_load_external_file('js', 'sm_leaflet_gpx');
+elgg_load_external_file('js', 'sm_leaflet_kml');
+elgg_load_external_file('js', 'sm_leaflet_fullscreen');
+elgg_load_external_file('js', 'sm_leaflet_awesome_markers');
+// registered only when the Google API is enabled
+elgg_load_external_file('js', 'google_maps_api');
+elgg_load_external_file('js', 'sm_leaflet_googlemutant');
+elgg_load_external_file('js', 'sm_leaflet_autocomplete');
+elgg_import_esm('sharemaps/leaflet');
 
 $entity = $vars['entity'];    
 $map_url = elgg_generate_url('view:object:sharemaps:filepath', ['guid' => $entity->guid]) . '?t=' . (int) $entity->time_updated;

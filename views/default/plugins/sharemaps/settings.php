@@ -6,7 +6,7 @@
 
 use Sharemaps\SharemapsOptions;
 
-elgg_require_js("sharemaps/admin");
+elgg_import_esm('sharemaps/admin');
 	
 $plugin = elgg_get_plugin_from_id(SharemapsOptions::PLUGIN_ID);
 

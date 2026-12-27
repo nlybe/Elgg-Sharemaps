@@ -12,7 +12,18 @@ elgg_load_external_file('css', 'sm_leaflet_autocomplete_css');
 elgg_load_external_file('css', 'sharemaps_leaflet_fullscreen_css');
 elgg_load_external_file('css', 'sharemaps_leaflet_awesome_markers_css');
 
-elgg_require_js('sharemaps/leaflet_edit'); 
+elgg_load_external_file('js', 'sm_leaflet_js');
+elgg_load_external_file('js', 'sm_leaflet_gpx');
+elgg_load_external_file('js', 'sm_leaflet_kml');
+elgg_load_external_file('js', 'sm_leaflet_draw');
+elgg_load_external_file('js', 'sm_leaflet_fullscreen');
+elgg_load_external_file('js', 'sm_leaflet_awesome_markers');
+elgg_load_external_file('js', 'sm_dropzone');
+// registered only when the Google API is enabled
+elgg_load_external_file('js', 'google_maps_api');
+elgg_load_external_file('js', 'sm_leaflet_googlemutant');
+elgg_load_external_file('js', 'sm_leaflet_autocomplete');
+elgg_import_esm('sharemaps/leaflet_edit');
 
 $entity = $vars['entity']; 
 

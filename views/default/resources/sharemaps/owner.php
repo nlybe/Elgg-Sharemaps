@@ -9,7 +9,7 @@ use Sharemaps\SharemapsOptions;
 
 $username = elgg_extract('username', $vars);
 
-$user = get_user_by_username($username);
+$user = elgg_get_user_by_username((string) $username);
 if (!$user) {
 	throw new EntityNotFoundException();
 }

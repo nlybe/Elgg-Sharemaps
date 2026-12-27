@@ -35,7 +35,7 @@ echo elgg_view_field([
     'entity' => elgg_extract('entity', $vars, null),
 ]);
 
-elgg_require_js('sharemaps/thumbnail_field');
+elgg_import_esm('sharemaps/thumbnail_field');
 
 $thumbnail_type = elgg_extract('thumbnail_type', $vars);
 echo elgg_view_field([
