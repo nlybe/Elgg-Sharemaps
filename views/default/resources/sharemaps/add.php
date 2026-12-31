@@ -14,7 +14,7 @@ elgg_entity_gatekeeper($guid);
 $page_owner = get_entity($guid);
 
 if (!$page_owner->canWriteToContainer(0, 'object', 'sharemaps')) {
-	throw new \Elgg\EntityPermissionsException();
+	throw new \Elgg\Exceptions\Http\EntityPermissionsException();
 }
 
 $body_vars = SharemapsOptions::sharemaps_prepare_form_vars();
