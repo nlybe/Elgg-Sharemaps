@@ -1,5 +1,12 @@
 # Change Log
 
+## 7.20 (Dec 2026)
+
+- Upgraded for Elgg 7.x compatibility (requires PHP 8.3); Elgg 6.x is no longer supported
+- Maps are shown in the activity again (`river_emittable` capability)
+- Fixed the seeder class, which could not be loaded
+- Fixed the exception class used on the add and edit pages
+
 ## 6.19
 
 - Compatible with Elgg 6 (Elgg 5 is not supported anymore, use version 5.18)

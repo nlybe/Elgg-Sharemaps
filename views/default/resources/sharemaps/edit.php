@@ -12,7 +12,7 @@ elgg_entity_gatekeeper($guid, 'object', ElggMap::SUBTYPE);
 $entity = get_entity($guid);
 
 if (!$entity->canEdit()) {
-	throw new \Elgg\EntityPermissionsException(elgg_echo('sharemaps:unknown_map'));
+	throw new \Elgg\Exceptions\Http\EntityPermissionsException(elgg_echo('sharemaps:unknown_map'));
 }
 
 $title = elgg_echo('edit:object:map');

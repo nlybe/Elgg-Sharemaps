@@ -7,6 +7,7 @@
 namespace Elgg\Sharemaps;
 
 use Elgg\Database\Seeds\Seed;
+use ElggMap;
 
 /**
  * Add sharemaps seed
@@ -87,5 +88,22 @@ class Seeder extends Seed {
 
 			$this->advance();
 		}
+	}
+
+	/**
+	 * {@inheritdoc}
+	 */
+	public static function getType(): string {
+		return ElggMap::SUBTYPE;
+	}
+
+	/**
+	 * {@inheritdoc}
+	 */
+	protected function getCountOptions(): array {
+		return [
+			'type' => 'object',
+			'subtype' => ElggMap::SUBTYPE,
+		];
 	}
 }

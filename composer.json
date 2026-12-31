@@ -17,6 +17,7 @@
         }
     ],
     "require": {
+        "php": ">=8.3",
         "composer/installers": ">=1.0.8"
     },
     "suggest": {
@@ -26,7 +27,7 @@
         "installer-name": "sharemaps"
     },
 	"conflict": {
-		"elgg/elgg": "<6.0"
+		"elgg/elgg": "<7.0"
 	},
     "config": {
         "allow-plugins": {
