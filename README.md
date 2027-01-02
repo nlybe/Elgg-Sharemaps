@@ -1,6 +1,6 @@
 # Elgg Maps Plugin
 
-![Elgg 6](https://img.shields.io/badge/Elgg-6.x-orange.svg?style=flat-square)
+![Elgg 7](https://img.shields.io/badge/Elgg-7.x-orange.svg?style=flat-square)
 
 Create or upload map files (gpx, kml and kmz) in Elgg communities.
 
